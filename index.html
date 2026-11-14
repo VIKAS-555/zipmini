@@ -6,7 +6,6 @@
   <title>ZipMini — Electric Mini-Bike Rentals for Bengaluru</title>
   <meta name="description" content="Ultra-cheap, geofenced electric mini-bikes for students and daily commuters in Bengaluru. Starting at ₹10. No traffic hassle, no high cab fares.">
 
-
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -46,15 +45,36 @@
     }
   </script>
 
-
+  <!-- Google Fonts & Leaflet CSS & Custom Styles -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  
 
 </head>
-<body class="bg-slate-50 text-slate-900">
+<body>
+  <!-- Top Announcement Bar -->
+  <aside aria-label="Announcement" class="bg-yellow-300 border-b-2 border-slate-900 py-2 px-4 text-xs font-bold text-slate-950">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="bg-slate-900 text-yellow-300 px-2 py-0.5 rounded text-[11px] font-black uppercase tracking-wider">NEW</span>
+        <span>18+ Solar Charging Booths are now LIVE across Koramangala, IISc, Indiranagar & HSR!</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="hidden sm:inline-flex items-center gap-1 font-semibold text-slate-800">
+          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-700"></i> UV-Sanitized Helmets Included
+        </span>
+        <button id="sound-toggle-btn" class="flex items-center gap-1.5 bg-white border border-slate-900 px-2.5 py-0.5 rounded-full shadow-[1.5px_1.5px_0px_0px_#0f172a] hover:bg-slate-50 transition-all cursor-pointer">
+          <i data-lucide="volume-2" class="w-3.5 h-3.5 text-emerald-700"></i>
+          <span class="text-[11px] font-bold">Sound ON</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+
 </body>
 </html>
