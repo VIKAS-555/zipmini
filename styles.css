@@ -61,3 +61,46 @@ h1, h2, h3, .font-display {
   box-shadow: 4px 4px 0px 0px #eab308;
 }
 
+/* Button & Card Hover Transformations */
+.neo-btn {
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.neo-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px 0px #0f172a;
+}
+
+.neo-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px 0px #0f172a;
+}
+
+.neo-btn-emerald {
+  background-color: #059669;
+  color: #ffffff;
+  border: 2px solid #0f172a;
+  box-shadow: 4px 4px 0px 0px #0f172a;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.neo-btn-emerald:hover {
+  background-color: #047857;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px 0px #0f172a;
+}
+
+.neo-btn-emerald:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px 0px #0f172a;
+}
+
+.neo-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.neo-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 8px 8px 0px 0px #0f172a;
+}
+
