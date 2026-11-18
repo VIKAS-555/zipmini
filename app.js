@@ -133,3 +133,96 @@ const BLR_HUBS = [
       { id: 'ZM-⚡504', battery: 92, range: '50 km', status: 'Ready' },
       { id: 'ZM-⚡618', battery: 88, range: '46 km', status: 'Ready' }
     ]
+  },
+  {
+    id: 'hub-hsr',
+    name: 'HSR Layout Sector 2 Booth',
+    area: '27th Main Road, HSR Sector 2',
+    type: 'fast-charge',
+    lat: 12.9121,
+    lng: 77.6446,
+    availableBikes: 8,
+    chargingPorts: 5,
+    avgBattery: 93,
+    pricing: '₹10 / 15m',
+    landmark: 'Near NIFT Campus & BDA Complex',
+    bikes: [
+      { id: 'ZM-⚡204', battery: 95, range: '54 km', status: 'Ready' },
+      { id: 'ZM-⚡887', battery: 90, range: '48 km', status: 'Ready' }
+    ]
+  },
+  {
+    id: 'hub-christ',
+    name: 'Christ University Central Hub',
+    area: 'Hosur Main Road, Bhavani Nagar',
+    type: 'university',
+    lat: 12.9344,
+    lng: 77.6060,
+    availableBikes: 16,
+    chargingPorts: 6,
+    avgBattery: 98,
+    pricing: '₹10 / 15m',
+    landmark: 'Opposite Main Gate Footbridge',
+    bikes: [
+      { id: 'ZM-⚡112', battery: 99, range: '62 km', status: 'Ready' },
+      { id: 'ZM-⚡430', battery: 96, range: '56 km', status: 'Ready' },
+      { id: 'ZM-⚡774', battery: 94, range: '53 km', status: 'Ready' }
+    ]
+  },
+  {
+    id: 'hub-mgroad',
+    name: 'MG Road Boulevard Booth',
+    area: 'MG Road Metro Station, Church St Exit',
+    type: 'metro',
+    lat: 12.9756,
+    lng: 77.6066,
+    availableBikes: 7,
+    chargingPorts: 2,
+    avgBattery: 87,
+    pricing: '₹10 / 15m',
+    landmark: 'Behind Rangoli Metro Art Center',
+    bikes: [
+      { id: 'ZM-⚡339', battery: 89, range: '47 km', status: 'Ready' },
+      { id: 'ZM-⚡601', battery: 84, range: '42 km', status: 'Ready' }
+    ]
+  },
+  {
+    id: 'hub-whitefield',
+    name: 'Whitefield ITPL Metro Booth',
+    area: 'ITPL Main Road, Pattandur Agrahara',
+    type: 'fast-charge',
+    lat: 12.9866,
+    lng: 77.7381,
+    availableBikes: 12,
+    chargingPorts: 5,
+    avgBattery: 92,
+    pricing: '₹10 / 15m',
+    landmark: 'Adjacent to ITPL Gate 3 Metro Entrance',
+    bikes: [
+      { id: 'ZM-⚡901', battery: 94, range: '53 km', status: 'Ready' },
+      { id: 'ZM-⚡554', battery: 91, range: '49 km', status: 'Ready' }
+    ]
+  },
+  {
+    id: 'hub-ecity',
+    name: 'Electronic City Phase 1 Booth',
+    area: 'Wipro Avenue / Infosys Gate 1',
+    type: 'fast-charge',
+    lat: 12.8452,
+    lng: 77.6602,
+    availableBikes: 10,
+    chargingPorts: 4,
+    avgBattery: 95,
+    pricing: '₹10 / 15m',
+    landmark: 'Opposite Velankani Tech Park',
+    bikes: [
+      { id: 'ZM-⚡419', battery: 96, range: '56 km', status: 'Ready' },
+      { id: 'ZM-⚡303', battery: 93, range: '51 km', status: 'Ready' }
+    ]
+  }
+];
+
+let leafletMap = null;
+let mapMarkers = [];
+let selectedHub = BLR_HUBS[0];
+
