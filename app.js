@@ -226,6 +226,48 @@ let leafletMap = null;
 let mapMarkers = [];
 let selectedHub = BLR_HUBS[0];
 
+// Map Initialization
+function initMap() {
+  const mapElement = document.getElementById('blr-live-map');
+  if (!mapElement) return;
+
+  // Initialize Leaflet Map
+  leafletMap = L.map('blr-live-map', {
+    center: [12.965, 77.62],
+    zoom: 12,
+    zoomControl: true,
+    attributionControl: false
+  });
+
+  // Clean CartoDB Positron / OSM tiles with High Contrast
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    maxZoom: 19,
+    subdomains: 'abcd'
+  }).addTo(leafletMap);
+
+  renderHubMarkers('all');
+  renderHubCards('all');
+
+  // Filter Buttons
+  const filterBtns = document.querySelectorAll('.hub-filter-btn');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => {
+        b.classList.remove('bg-emerald-600', 'text-white', 'shadow-[2px_2px_0px_0px_#0f172a]');
+        b.classList.add('bg-white', 'text-slate-800');
+      });
+      btn.classList.remove('bg-white', 'text-slate-800');
+      btn.classList.add('bg-emerald-600', 'text-white', 'shadow-[2px_2px_0px_0px_#0f172a]');
+      
+      const filterType = btn.getAttribute('data-filter');
+      playClickSound();
+      renderHubMarkers(filterType);
+      renderHubCards(filterType);
+    });
+  });
+}
+
+function renderHubMarkers(filter) {
 
   // Update tabs
   document.querySelectorAll('.flow-step-selector').forEach(btn => {
