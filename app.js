@@ -226,3 +226,62 @@ let leafletMap = null;
 let mapMarkers = [];
 let selectedHub = BLR_HUBS[0];
 
+
+  // Update tabs
+  document.querySelectorAll('.flow-step-selector').forEach(btn => {
+    const s = parseInt(btn.getAttribute('data-step'), 10);
+    if (s === step) {
+      btn.classList.add('bg-slate-900', 'text-white', 'shadow-[3px_3px_0px_0px_#059669]');
+      btn.classList.remove('bg-white', 'text-slate-800');
+    } else {
+      btn.classList.remove('bg-slate-900', 'text-white', 'shadow-[3px_3px_0px_0px_#059669]');
+      btn.classList.add('bg-white', 'text-slate-800');
+    }
+  });
+
+  // Toggle visual preview views
+  const view1 = document.getElementById('sim-view-1');
+  const view2 = document.getElementById('sim-view-2');
+  const view3 = document.getElementById('sim-view-3');
+
+  if (view1 && view2 && view3) {
+    view1.classList.add('hidden');
+    view2.classList.add('hidden');
+    view3.classList.add('hidden');
+
+    if (step === 1) {
+      view1.classList.remove('hidden');
+      // Trigger scan sound
+      playTone(440, 'triangle', 0.2);
+    } else if (step === 2) {
+      view2.classList.remove('hidden');
+      playUnlockChime();
+    } else if (step === 3) {
+      view3.classList.remove('hidden');
+      playTone(660, 'sine', 0.15);
+    }
+  }
+
+  // Update explanation label
+  const stepTitle = document.getElementById('sim-step-title');
+  const stepDesc = document.getElementById('sim-step-desc');
+  const nextSimBtn = document.getElementById('next-sim-btn');
+
+  if (step === 1) {
+    if (stepTitle) stepTitle.textContent = "Step 1: Scan QR & Instant ID Verification";
+    if (stepDesc) stepDesc.textContent = "Point your camera at the handlebar QR code. Our system checks your college or national ID in under 3 seconds with zero manual paperwork.";
+    if (nextSimBtn) nextSimBtn.textContent = "Proceed to Unlock Step →";
+  } else if (step === 2) {
+    if (stepTitle) stepTitle.textContent = "Step 2: Pay ₹10 & Auto-Release Helmet";
+    if (stepDesc) stepDesc.textContent = "Pre-paid slots start at just ₹10. The onboard smart magnetic lock unlatches the UV-sanitized helmet instantly.";
+    if (nextSimBtn) nextSimBtn.textContent = "Proceed to Parking Step →";
+  } else if (step === 3) {
+    if (stepTitle) stepTitle.textContent = "Step 3: Geofence Park & Snap Damage-Free Photo";
+    if (stepDesc) stepDesc.textContent = "Park at any designated ZipMini booth. Snap one quick photo to confirm no damage and conclude the rental with ₹0 hidden penalties.";
+    if (nextSimBtn) nextSimBtn.textContent = "Restart Flow Simulator ↺";
+  }
+
+  initIcons();
+}
+
+// -------------------------------------------------------------
