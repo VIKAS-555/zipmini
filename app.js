@@ -268,6 +268,41 @@ function initMap() {
 }
 
 function renderHubMarkers(filter) {
+  if (!leafletMap) return;
+
+  // Clear existing
+  mapMarkers.forEach(m => leafletMap.removeLayer(m));
+  mapMarkers = [];
+
+  const filtered = filter === 'all' 
+    ? BLR_HUBS 
+    : BLR_HUBS.filter(h => h.type === filter || (filter === 'fast-charge' && h.chargingPorts >= 4));
+
+  filtered.forEach(hub => {
+    // Custom Neobrutalist Pin HTML
+    const customIcon = L.divIcon({
+      className: 'custom-neo-pin',
+      html: `
+        <div class="relative group cursor-pointer transition-transform hover:scale-110">
+          <div class="bg-emerald-500 text-slate-950 font-black text-xs px-2.5 py-1 rounded-full border-2 border-slate-900 shadow-[3px_3px_0px_0px_#0f172a] flex items-center gap-1">
+            <span class="w-2 h-2 rounded-full bg-slate-950 animate-ping"></span>
+            <span>⚡ ${hub.availableBikes}</span>
+          </div>
+          <div class="w-2.5 h-2.5 bg-slate-900 rotate-45 mx-auto -mt-1"></div>
+        </div>
+      `,
+      iconSize: [60, 32],
+      iconAnchor: [30, 32]
+    });
+
+    const marker = L.marker([hub.lat, hub.lng], { icon: customIcon }).addTo(leafletMap);
+
+    // Popup with quick details & action
+    const popupContent = `
+      <div class="p-1 font-sans">
+        <div class="flex items-center justify-between gap-2 border-b-2 border-slate-900 pb-1.5 mb-1.5">
+          <span class="text-xs font-black uppercase text-emerald-700 tracking-wider">ZipMini Hub</span>
+          <span class="text-[10px] bg-yellow-300 font-bold px-1.5 py-0.5 rounded border border-slate-900">🟢 Active</span>
 
   // Update tabs
   document.querySelectorAll('.flow-step-selector').forEach(btn => {
