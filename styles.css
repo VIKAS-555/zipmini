@@ -148,3 +148,57 @@ h1, h2, h3, .font-display {
   animation: scanline 2.2s ease-in-out infinite alternate;
 }
 
+/* Pulse Animations */
+@keyframes pulse-emerald {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.15);
+  }
+}
+
+.animate-pulse-emerald {
+  animation: pulse-emerald 2s infinite ease-in-out;
+}
+
+/* Range Input Custom Neobrutalist Slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #e2e8f0;
+  border: 2px solid #0f172a;
+  height: 14px;
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  background: #059669;
+  border: 3px solid #0f172a;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 2px 2px 0px 0px #0f172a;
+  transition: transform 0.1s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  background: #059669;
+  border: 3px solid #0f172a;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 2px 2px 0px 0px #0f172a;
+}
+
