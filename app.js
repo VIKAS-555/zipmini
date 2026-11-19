@@ -343,6 +343,41 @@ function renderHubCards(filter) {
           </span>
           <h4 class="font-bold text-base text-slate-900 leading-tight">${hub.name}</h4>
           <p class="text-xs text-slate-600 mt-1">${hub.landmark}</p>
+        </div>
+        <div class="text-right">
+          <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-1 rounded border border-emerald-300">
+            ${hub.pricing}
+          </span>
+        </div>
+      </div>
+
+      <div class="mt-3.5 pt-3 border-t-2 border-dashed border-slate-200 flex items-center justify-between text-xs">
+        <div class="flex items-center gap-3">
+          <span class="font-bold text-slate-900 flex items-center gap-1">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>
+            ${hub.availableBikes} Bikes
+          </span>
+          <span class="text-slate-600 font-medium flex items-center gap-1">
+            <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-500"></i> ${hub.avgBattery}% Chg
+          </span>
+        </div>
+        <button onclick="event.stopPropagation(); openBookingModalForHub('${hub.id}')" class="bg-slate-900 hover:bg-emerald-600 text-white font-bold px-3 py-1.5 rounded-lg text-xs transition-colors border border-slate-900">
+          Book Now
+        </button>
+      </div>
+    </div>
+  `).join('');
+
+  initIcons();
+}
+
+window.selectHubAndFocus = function(hubId) {
+  const hub = BLR_HUBS.find(h => h.id === hubId);
+  if (!hub || !leafletMap) return;
+  selectedHub = hub;
+  leafletMap.flyTo([hub.lat, hub.lng], 15, { duration: 0.8 });
+  highlightHubCard(hubId);
+  playClickSound();
 
   // Update tabs
   document.querySelectorAll('.flow-step-selector').forEach(btn => {
