@@ -303,6 +303,46 @@ function renderHubMarkers(filter) {
         <div class="flex items-center justify-between gap-2 border-b-2 border-slate-900 pb-1.5 mb-1.5">
           <span class="text-xs font-black uppercase text-emerald-700 tracking-wider">ZipMini Hub</span>
           <span class="text-[10px] bg-yellow-300 font-bold px-1.5 py-0.5 rounded border border-slate-900">🟢 Active</span>
+        </div>
+        <h4 class="font-bold text-sm text-slate-900 leading-snug">${hub.name}</h4>
+        <p class="text-xs text-slate-600 mt-0.5">${hub.landmark}</p>
+        <div class="grid grid-cols-2 gap-1.5 my-2 bg-slate-100 p-1.5 rounded border border-slate-900">
+          <div class="text-[11px] font-bold text-slate-700">⚡ ${hub.availableBikes} Bikes Ready</div>
+          <div class="text-[11px] font-bold text-emerald-800">🔋 ${hub.avgBattery}% Avg Battery</div>
+        </div>
+        <button onclick="openBookingModalForHub('${hub.id}')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-1.5 px-2 rounded-lg border-2 border-slate-900 shadow-[2px_2px_0px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5">
+          Reserve Bike @ ₹10 →
+        </button>
+      </div>
+    `;
+
+    marker.bindPopup(popupContent);
+    marker.on('click', () => {
+      selectedHub = hub;
+      highlightHubCard(hub.id);
+    });
+
+    mapMarkers.push(marker);
+  });
+}
+
+function renderHubCards(filter) {
+  const container = document.getElementById('hub-cards-container');
+  if (!container) return;
+
+  const filtered = filter === 'all' 
+    ? BLR_HUBS 
+    : BLR_HUBS.filter(h => h.type === filter || (filter === 'fast-charge' && h.chargingPorts >= 4));
+
+  container.innerHTML = filtered.map(hub => `
+    <div id="card-${hub.id}" onclick="selectHubAndFocus('${hub.id}')" class="hub-list-card cursor-pointer bg-white rounded-xl p-4 border-2 border-slate-900 shadow-[4px_4px_0px_0px_#0f172a] hover:translate-x-1 transition-all">
+      <div class="flex items-start justify-between">
+        <div>
+          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 bg-emerald-100 text-emerald-900 rounded-md border border-slate-900 mb-1">
+            ${hub.type === 'university' ? '🎓 Campus Booth' : (hub.type === 'metro' ? '🚇 Metro Connect' : '⚡ Fast-Swap')}
+          </span>
+          <h4 class="font-bold text-base text-slate-900 leading-tight">${hub.name}</h4>
+          <p class="text-xs text-slate-600 mt-1">${hub.landmark}</p>
 
   // Update tabs
   document.querySelectorAll('.flow-step-selector').forEach(btn => {
