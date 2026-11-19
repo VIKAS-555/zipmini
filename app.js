@@ -378,6 +378,20 @@ window.selectHubAndFocus = function(hubId) {
   leafletMap.flyTo([hub.lat, hub.lng], 15, { duration: 0.8 });
   highlightHubCard(hubId);
   playClickSound();
+};
+
+function highlightHubCard(hubId) {
+  document.querySelectorAll('.hub-list-card').forEach(c => {
+    c.classList.remove('ring-4', 'ring-emerald-500', 'bg-emerald-50/50');
+  });
+  const activeCard = document.getElementById(`card-${hubId}`);
+  if (activeCard) {
+    activeCard.classList.add('ring-4', 'ring-emerald-500', 'bg-emerald-50/50');
+    activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
+// -------------------------------------------------------------
 
   // Update tabs
   document.querySelectorAll('.flow-step-selector').forEach(btn => {
