@@ -392,6 +392,145 @@ function highlightHubCard(hubId) {
 }
 
 // -------------------------------------------------------------
+// Interactive Bengaluru Commute Fare & Savings Calculator
+// -------------------------------------------------------------
+const POPULAR_ROUTES = {
+  silkboard_koramangala: { name: 'Silk Board Junction ⇄ Koramangala 5th Block', dist: 4.2, mins: 16 },
+  iisc_malleshwaram: { name: 'IISc Main Gate ⇄ Malleshwaram 8th Cross', dist: 2.8, mins: 12 },
+  indiranagar_metro: { name: 'Indiranagar Metro ⇄ 100 Feet Road Food St', dist: 1.8, mins: 8 },
+  hsr_bellandur: { name: 'HSR Layout Sector 2 ⇄ Bellandur Central', dist: 5.5, mins: 22 },
+  christ_dairycircle: { name: 'Christ University ⇄ Dairy Circle / SG Palya', dist: 2.0, mins: 9 },
+  custom: { name: 'Custom Commute Distance', dist: 3.5, mins: 15 }
+};
+
+let studentDiscountActive = false;
+
+function initSavingsCalculator() {
+  const routeSelect = document.getElementById('route-select');
+  const distSlider = document.getElementById('distance-slider');
+  const distValueLabel = document.getElementById('slider-dist-val');
+  const tripsPerDaySlider = document.getElementById('trips-slider');
+  const tripsValueLabel = document.getElementById('slider-trips-val');
+  const studentToggle = document.getElementById('student-discount-toggle');
+
+  function calculate() {
+    const dist = parseFloat(distSlider.value);
+    const tripsPerDay = parseInt(tripsPerDaySlider.value, 10);
+    const monthlyDays = 22; // Working/College days in a month
+
+    distValueLabel.textContent = `${dist.toFixed(1)} km`;
+    tripsValueLabel.textContent = `${tripsPerDay} ${tripsPerDay === 1 ? 'trip' : 'trips'}/day`;
+
+    // Pricing calculation
+    // ZipMini: ₹10 for base 15 mins (up to ~3.5 km), + ₹2 per extra km
+    let zipMiniPerTrip = 10;
+    if (dist > 3.5) {
+      zipMiniPerTrip += Math.ceil((dist - 3.5) * 2.5);
+    }
+    if (studentDiscountActive) {
+      zipMiniPerTrip = Math.max(8, Math.round(zipMiniPerTrip * 0.8)); // 20% student discount
+    }
+
+    // Auto Rickshaw Bangalore: Minimum ₹36 (for 2km), then ₹18/km + peak traffic waiting
+    let autoPerTrip = 36;
+    if (dist > 2.0) {
+      autoPerTrip += Math.round((dist - 2.0) * 18);
+    }
+    // Real BLR auto premium (traffic / driver round off)
+    autoPerTrip += Math.round(dist * 2);
+
+    // Uber / Ola Auto / Cab
+    const cabPerTrip = Math.max(75, Math.round(autoPerTrip * 1.6));
+
+    // Update Per-Trip UI
+    document.getElementById('zipmini-trip-cost').textContent = `₹${zipMiniPerTrip}`;
+    document.getElementById('auto-trip-cost').textContent = `₹${autoPerTrip}`;
+    document.getElementById('cab-trip-cost').textContent = `₹${cabPerTrip}`;
+
+    // Monthly Totals
+    const zipMiniMonthly = zipMiniPerTrip * tripsPerDay * monthlyDays;
+    const autoMonthly = autoPerTrip * tripsPerDay * monthlyDays;
+    const monthlySavings = autoMonthly - zipMiniMonthly;
+    const yearlySavings = monthlySavings * 12;
+
+    document.getElementById('monthly-savings-total').textContent = `₹${monthlySavings.toLocaleString('en-IN')}`;
+    document.getElementById('yearly-savings-total').textContent = `₹${yearlySavings.toLocaleString('en-IN')}`;
+    document.getElementById('savings-percentage-badge').textContent = `${Math.round((monthlySavings / autoMonthly) * 100)}% Cheaper!`;
+  }
+
+  if (routeSelect) {
+    routeSelect.addEventListener('change', (e) => {
+      const selected = POPULAR_ROUTES[e.target.value];
+      if (selected && e.target.value !== 'custom') {
+        distSlider.value = selected.dist;
+      }
+      playClickSound();
+      calculate();
+    });
+  }
+
+  if (distSlider) {
+    distSlider.addEventListener('input', () => {
+      if (routeSelect) routeSelect.value = 'custom';
+      calculate();
+    });
+  }
+
+  if (tripsPerDaySlider) {
+    tripsPerDaySlider.addEventListener('input', () => {
+      calculate();
+    });
+  }
+
+  if (studentToggle) {
+    studentToggle.addEventListener('change', (e) => {
+      studentDiscountActive = e.target.checked;
+      const badge = document.getElementById('student-discount-badge');
+      if (badge) {
+        if (studentDiscountActive) {
+          badge.classList.remove('opacity-40', 'bg-slate-200');
+          badge.classList.add('bg-yellow-300', 'text-slate-900', 'border-slate-900');
+          playTone(880, 'sine', 0.15);
+        } else {
+          badge.classList.add('opacity-40', 'bg-slate-200');
+          badge.classList.remove('bg-yellow-300', 'text-slate-900');
+        }
+      }
+      calculate();
+    });
+  }
+
+  calculate();
+}
+
+// -------------------------------------------------------------
+// Interactive 3-Step Flow Simulator (Scan -> Unlock -> Park)
+// -------------------------------------------------------------
+let currentSimStep = 1;
+
+function initInteractiveFlow() {
+  const stepButtons = document.querySelectorAll('.flow-step-selector');
+  stepButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const step = parseInt(btn.getAttribute('data-step'), 10);
+      setSimulationStep(step);
+      playClickSound();
+    });
+  });
+
+  const nextSimBtn = document.getElementById('next-sim-btn');
+  if (nextSimBtn) {
+    nextSimBtn.addEventListener('click', () => {
+      let nextStep = currentSimStep + 1;
+      if (nextStep > 3) nextStep = 1;
+      setSimulationStep(nextStep);
+      playClickSound();
+    });
+  }
+}
+
+function setSimulationStep(step) {
+  currentSimStep = step;
 
   // Update tabs
   document.querySelectorAll('.flow-step-selector').forEach(btn => {
