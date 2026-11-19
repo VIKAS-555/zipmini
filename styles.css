@@ -104,3 +104,47 @@ h1, h2, h3, .font-display {
   box-shadow: 8px 8px 0px 0px #0f172a;
 }
 
+/* Custom Neobrutalist Map Overrides */
+.leaflet-popup-content-wrapper {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 3px solid #0f172a !important;
+  border-radius: 12px !important;
+  box-shadow: 4px 4px 0px 0px #0f172a !important;
+  padding: 0 !important;
+}
+
+.leaflet-popup-tip {
+  background: #0f172a !important;
+}
+
+.leaflet-popup-content {
+  margin: 12px !important;
+  line-height: 1.4 !important;
+}
+
+/* Scanner Beam Animation */
+@keyframes scanline {
+  0% {
+    top: 5%;
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    top: 92%;
+    opacity: 0.8;
+  }
+}
+
+.scanner-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #059669, #10b981, transparent);
+  box-shadow: 0 0 10px #10b981;
+  animation: scanline 2.2s ease-in-out infinite alternate;
+}
+
