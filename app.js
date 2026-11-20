@@ -873,3 +873,29 @@ function initFaqAccordion() {
 }
 
 // -------------------------------------------------------------
+// Real-Time BLR Live Rental Stream Simulation
+// -------------------------------------------------------------
+const LIVE_FEED_EVENTS = [
+  "⚡ Kabir S. unlocked #ZM-808 at Koramangala 5th Block (₹10 slot)",
+  "⚡ Ananya R. parked #ZM-990 safely at IISc Main Gate Booth",
+  "⚡ Karthik V. completed a 2.4 km ride from Indiranagar Metro for ₹10",
+  "⚡ Preethi M. verified Student Pass (Christ University) • 20% discount unlocked",
+  "⚡ Rahul N. unlocked #ZM-204 at HSR Layout Sector 2",
+  "⚡ Sneha D. returned helmet safely at Whitefield ITPL Hub • ₹0 penalty",
+  "⚡ Tanmay P. unlocked #ZM-419 at Electronic City Phase 1"
+];
+
+function initLiveTicker() {
+  const tickerEl = document.getElementById('live-activity-ticker-text');
+  if (!tickerEl) return;
+
+  let eventIdx = 0;
+  setInterval(() => {
+    eventIdx = (eventIdx + 1) % LIVE_FEED_EVENTS.length;
+    tickerEl.style.opacity = '0';
+    setTimeout(() => {
+      tickerEl.textContent = LIVE_FEED_EVENTS[eventIdx];
+      tickerEl.style.opacity = '1';
+    }, 250);
+  }, 4000);
+}

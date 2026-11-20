@@ -202,3 +202,34 @@ input[type="range"]::-moz-range-thumb {
   box-shadow: 2px 2px 0px 0px #0f172a;
 }
 
+/* Sticker / Badge Rotate helper classes */
+.rotate-badge-neg {
+  transform: rotate(-2.5deg);
+}
+
+.rotate-badge-pos {
+  transform: rotate(2.5deg);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-left: 2px solid #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border: 2px solid #0f172a;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #059669;
+}
+
+/* Stage 48: asset verification */
