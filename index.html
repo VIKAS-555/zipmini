@@ -1009,6 +1009,165 @@
   </section>
 
 
+  <!-- INTERACTIVE WEB APP RENTAL / UNLOCK MODAL SIMULATION -->
+  <!-- ============================================================ -->
+  <div id="booking-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white border-3 border-slate-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-[8px_8px_0px_0px_#059669] relative animate-in fade-in zoom-in-95 duration-200">
+      
+      <!-- Close button -->
+      <button id="close-booking-modal-btn" class="absolute top-5 right-5 w-9 h-9 bg-slate-100 hover:bg-slate-200 rounded-full border-2 border-slate-900 flex items-center justify-center shadow-[1.5px_1.5px_0px_0px_#0f172a] cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5 text-slate-900"></i>
+      </button>
+
+      <!-- Pre-Ride State (Select Bike & Plan) -->
+      <div id="booking-pre-ride-state" class="space-y-6">
+        
+        <!-- Header -->
+        <div>
+          <div class="inline-flex items-center gap-1 bg-yellow-300 border border-slate-900 px-2.5 py-0.5 rounded text-[11px] font-black uppercase text-slate-950 mb-2">
+            ⚡ ZipMini Web App
+          </div>
+          <h3 id="modal-hub-title" class="font-display font-black text-2xl text-slate-950">
+            Koramangala 5th Block Hub
+          </h3>
+          <p id="modal-hub-address" class="text-xs text-slate-600 font-medium">
+            Opposite Empire / 200m from JNC Gate
+          </p>
+        </div>
+
+        <!-- Bike Selector -->
+        <div>
+          <label class="block font-bold text-xs uppercase tracking-wider text-slate-700 mb-2">
+            1. Select Available Bike:
+          </label>
+          <div id="modal-bike-selector" class="grid grid-cols-3 gap-2.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Ride Pass Plan Selector -->
+        <div>
+          <label class="block font-bold text-xs uppercase tracking-wider text-slate-700 mb-2">
+            2. Choose Rental Plan:
+          </label>
+          <div class="grid grid-cols-3 gap-2.5">
+            
+            <div class="pricing-plan-option cursor-pointer bg-emerald-50 border-2 border-emerald-600 ring-2 ring-emerald-500 rounded-xl p-3 shadow-[2px_2px_0px_0px_#0f172a] text-center transition-all">
+              <div class="font-display font-black text-lg text-emerald-950">₹10</div>
+              <div class="text-[11px] font-bold text-slate-800">Quick Zip</div>
+              <div class="text-[10px] text-slate-500">15 Mins</div>
+            </div>
+
+            <div class="pricing-plan-option cursor-pointer bg-white border-2 border-slate-900 rounded-xl p-3 shadow-[2px_2px_0px_0px_#0f172a] text-center transition-all">
+              <div class="font-display font-black text-lg text-slate-950">₹49</div>
+              <div class="text-[11px] font-bold text-slate-800">Day Pass</div>
+              <div class="text-[10px] text-slate-500">Unlimited 4h</div>
+            </div>
+
+            <div class="pricing-plan-option cursor-pointer bg-white border-2 border-slate-900 rounded-xl p-3 shadow-[2px_2px_0px_0px_#0f172a] text-center transition-all">
+              <div class="font-display font-black text-lg text-slate-950">₹499</div>
+              <div class="text-[11px] font-bold text-slate-800">Monthly Pass</div>
+              <div class="text-[10px] text-slate-500">30 Days</div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Payment & Unlock Action -->
+        <div class="pt-2 border-t-2 border-slate-200">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-3">
+            <span>Payment Method:</span>
+            <span class="flex items-center gap-1 text-emerald-700">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> UPI One-Click Linked
+            </span>
+          </div>
+
+          <button id="confirm-unlock-btn" class="w-full neo-btn bg-emerald-600 hover:bg-emerald-700 text-white font-display font-extrabold text-base py-3.5 px-6 rounded-2xl border-3 border-slate-900 shadow-[4px_4px_0px_0px_#0f172a] flex items-center justify-center gap-2">
+            <i data-lucide="zap" class="w-5 h-5 fill-yellow-300 text-yellow-300"></i>
+            <span>Pay ₹10 & Unlock Bike</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Active Ride State (HUD & Timer) -->
+      <div id="booking-active-ride-state" class="hidden space-y-6 text-center">
+        
+        <div class="inline-flex items-center gap-2 bg-emerald-100 text-emerald-950 border-2 border-slate-900 px-3 py-1 rounded-full text-xs font-black shadow-[2px_2px_0px_0px_#0f172a]">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+          <span>RIDE IN PROGRESS • #ZM-⚡808</span>
+        </div>
+
+        <!-- Digital Speedometer & Timer HUD -->
+        <div class="bg-slate-950 text-white border-3 border-slate-900 rounded-2xl p-6 space-y-4">
+          <div class="grid grid-cols-3 gap-3 divide-x divide-slate-800">
+            <div>
+              <div class="text-[10px] font-bold text-slate-400 uppercase">Duration</div>
+              <div id="live-ride-timer" class="font-mono font-black text-2xl text-yellow-300 mt-1">00:00</div>
+            </div>
+            <div>
+              <div class="text-[10px] font-bold text-slate-400 uppercase">Speed</div>
+              <div id="live-ride-speed" class="font-mono font-black text-2xl text-emerald-400 mt-1">19 km/h</div>
+            </div>
+            <div>
+              <div class="text-[10px] font-bold text-slate-400 uppercase">Current Fare</div>
+              <div id="live-ride-fare" class="font-mono font-black text-2xl text-white mt-1">₹10</div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-300">
+            <span class="flex items-center gap-1"><i data-lucide="shield" class="w-3.5 h-3.5 text-emerald-400"></i> Helmet Locked to Ride</span>
+            <span class="text-yellow-300 font-bold">🟢 Inside Koramangala Zone</span>
+          </div>
+        </div>
+
+        <button id="end-trip-btn" class="w-full neo-btn bg-red-500 hover:bg-red-600 text-white font-display font-black text-base py-3.5 px-6 rounded-2xl border-3 border-slate-900 shadow-[4px_4px_0px_0px_#0f172a] flex items-center justify-center gap-2">
+          <i data-lucide="camera" class="w-5 h-5"></i>
+          <span>Park at Booth & End Trip</span>
+        </button>
+
+      </div>
+
+      <!-- Completed Ride Receipt -->
+      <div id="booking-completed-state" class="hidden space-y-6 text-center">
+        
+        <div class="w-16 h-16 bg-emerald-100 border-3 border-slate-900 rounded-full mx-auto flex items-center justify-center shadow-[3px_3px_0px_0px_#0f172a]">
+          <i data-lucide="check" class="w-8 h-8 text-emerald-700"></i>
+        </div>
+
+        <div>
+          <h3 class="font-display font-black text-2xl text-slate-950">Ride Completed!</h3>
+          <p class="text-xs text-slate-600 font-medium mt-1">
+            Helmet safely returned and booth parking photo verified.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border-2 border-slate-900 rounded-2xl p-4 text-left space-y-2 text-xs font-bold">
+          <div class="flex justify-between text-slate-600">
+            <span>Ride Duration:</span>
+            <span id="receipt-trip-duration" class="text-slate-900">4 mins</span>
+          </div>
+          <div class="flex justify-between text-slate-600">
+            <span>Damage & Helmet Verification:</span>
+            <span class="text-emerald-700">Verified (₹0 penalty)</span>
+          </div>
+          <div class="flex justify-between text-slate-900 text-sm pt-2 border-t border-slate-200">
+            <span>Total Paid (UPI):</span>
+            <span id="receipt-trip-fare" class="font-mono font-black text-base text-emerald-700">₹10</span>
+          </div>
+        </div>
+
+        <button onclick="closeBookingModal()" class="w-full neo-btn bg-slate-900 text-white font-display font-bold text-sm py-3 rounded-xl border-2 border-slate-900 shadow-[3px_3px_0px_0px_#0f172a]">
+          Done
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+
         </div>
 
         <div>
