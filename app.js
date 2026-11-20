@@ -839,3 +839,37 @@ function initStudentVerification() {
 }
 
 // -------------------------------------------------------------
+// Neobrutalist FAQ Accordion
+// -------------------------------------------------------------
+function initFaqAccordion() {
+  const items = document.querySelectorAll('.faq-accordion-item');
+  items.forEach(item => {
+    const header = item.querySelector('.faq-header');
+    const content = item.querySelector('.faq-content');
+    const icon = item.querySelector('.faq-icon');
+
+    if (header && content) {
+      header.addEventListener('click', () => {
+        const isOpen = !content.classList.contains('hidden');
+
+        // Close all others
+        items.forEach(other => {
+          other.querySelector('.faq-content')?.classList.add('hidden');
+          const otherIcon = other.querySelector('.faq-icon');
+          if (otherIcon) otherIcon.style.transform = 'rotate(0deg)';
+        });
+
+        if (!isOpen) {
+          content.classList.remove('hidden');
+          if (icon) icon.style.transform = 'rotate(180deg)';
+          playClickSound();
+        } else {
+          content.classList.add('hidden');
+          if (icon) icon.style.transform = 'rotate(0deg)';
+        }
+      });
+    }
+  });
+}
+
+// -------------------------------------------------------------
