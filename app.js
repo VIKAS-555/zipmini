@@ -590,3 +590,194 @@ function setSimulationStep(step) {
 }
 
 // -------------------------------------------------------------
+// Interactive Web App Booking & Live Ride Simulator Modal
+// -------------------------------------------------------------
+let rideTimerInterval = null;
+let rideSecondsElapsed = 0;
+let isBikeUnlocked = false;
+
+function initBookingModal() {
+  const modal = document.getElementById('booking-modal');
+  const closeBtn = document.getElementById('close-booking-modal-btn');
+  const triggerBtns = document.querySelectorAll('.trigger-booking-modal');
+
+  triggerBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      openBookingModalForHub('hub-koramangala');
+    });
+  });
+
+  if (closeBtn && modal) {
+    closeBtn.addEventListener('click', () => {
+      closeBookingModal();
+    });
+  }
+
+  // Handle plan buttons
+  document.querySelectorAll('.pricing-plan-option').forEach(option => {
+    option.addEventListener('click', () => {
+      document.querySelectorAll('.pricing-plan-option').forEach(o => {
+        o.classList.remove('border-emerald-600', 'bg-emerald-50', 'ring-2', 'ring-emerald-500');
+        o.classList.add('border-slate-900', 'bg-white');
+      });
+      option.classList.remove('border-slate-900', 'bg-white');
+      option.classList.add('border-emerald-600', 'bg-emerald-50', 'ring-2', 'ring-emerald-500');
+      playClickSound();
+    });
+  });
+
+  // Handle Unlock Simulation Button
+  const unlockBtn = document.getElementById('confirm-unlock-btn');
+  if (unlockBtn) {
+    unlockBtn.addEventListener('click', () => {
+      startRideSimulation();
+    });
+  }
+
+  // End Trip Button
+  const endTripBtn = document.getElementById('end-trip-btn');
+  if (endTripBtn) {
+    endTripBtn.addEventListener('click', () => {
+      endRideSimulation();
+    });
+  }
+}
+
+window.openBookingModalForHub = function(hubId) {
+  const hub = BLR_HUBS.find(h => h.id === hubId) || BLR_HUBS[0];
+  selectedHub = hub;
+
+  const modal = document.getElementById('booking-modal');
+  const modalHubTitle = document.getElementById('modal-hub-title');
+  const modalHubAddress = document.getElementById('modal-hub-address');
+  const bikeSelectorContainer = document.getElementById('modal-bike-selector');
+
+  if (modalHubTitle) modalHubTitle.textContent = hub.name;
+  if (modalHubAddress) modalHubAddress.textContent = hub.landmark;
+
+  // Render Bike selection chips
+  if (bikeSelectorContainer && hub.bikes) {
+    bikeSelectorContainer.innerHTML = hub.bikes.map((bike, idx) => `
+      <div onclick="selectBike('${bike.id}', ${bike.battery}, '${bike.range}')" class="bike-chip cursor-pointer ${idx === 0 ? 'border-emerald-600 bg-emerald-50 ring-2 ring-emerald-500' : 'border-slate-900 bg-white'} border-2 rounded-xl p-3 shadow-[2px_2px_0px_0px_#0f172a] transition-all">
+        <div class="flex items-center justify-between font-bold text-xs text-slate-900">
+          <span>${bike.id}</span>
+          <span class="text-emerald-700">🔋 ${bike.battery}%</span>
+        </div>
+        <div class="text-[11px] text-slate-500 mt-1 font-medium">Range: ${bike.range}</div>
+      </div>
+    `).join('');
+  }
+
+  // Reset modal state
+  document.getElementById('booking-pre-ride-state')?.classList.remove('hidden');
+  document.getElementById('booking-active-ride-state')?.classList.add('hidden');
+  document.getElementById('booking-completed-state')?.classList.add('hidden');
+
+  if (modal) {
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+
+  playClickSound();
+  initIcons();
+};
+
+window.selectBike = function(bikeId, battery, range) {
+  document.querySelectorAll('.bike-chip').forEach(c => {
+    c.classList.remove('border-emerald-600', 'bg-emerald-50', 'ring-2', 'ring-emerald-500');
+    c.classList.add('border-slate-900', 'bg-white');
+  });
+  event.currentTarget.classList.remove('border-slate-900', 'bg-white');
+  event.currentTarget.classList.add('border-emerald-600', 'bg-emerald-50', 'ring-2', 'ring-emerald-500');
+  playClickSound();
+};
+
+function closeBookingModal() {
+  const modal = document.getElementById('booking-modal');
+  if (modal) {
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+  if (rideTimerInterval) {
+    clearInterval(rideTimerInterval);
+    rideTimerInterval = null;
+  }
+}
+
+function startRideSimulation() {
+  const preState = document.getElementById('booking-pre-ride-state');
+  const activeState = document.getElementById('booking-active-ride-state');
+  const unlockBtn = document.getElementById('confirm-unlock-btn');
+
+  if (unlockBtn) {
+    unlockBtn.innerHTML = `
+      <span class="animate-spin inline-block mr-2">⚙️</span>
+      Unlocking Smart Latch...
+    `;
+    unlockBtn.disabled = true;
+  }
+
+  setTimeout(() => {
+    if (preState) preState.classList.add('hidden');
+    if (activeState) activeState.classList.remove('hidden');
+    
+    playUnlockChime();
+    isBikeUnlocked = true;
+    rideSecondsElapsed = 0;
+
+    // Start Live Ride Dashboard Counter
+    if (rideTimerInterval) clearInterval(rideTimerInterval);
+    rideTimerInterval = setInterval(() => {
+      rideSecondsElapsed++;
+      const mins = Math.floor(rideSecondsElapsed / 60);
+      const secs = rideSecondsElapsed % 60;
+      const timeStr = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+      
+      const timerDisplay = document.getElementById('live-ride-timer');
+      if (timerDisplay) timerDisplay.textContent = timeStr;
+
+      // Simulated fare calculation
+      const baseFare = 10;
+      const currentFare = baseFare + (mins > 15 ? (mins - 15) * 1.5 : 0);
+      const fareDisplay = document.getElementById('live-ride-fare');
+      if (fareDisplay) fareDisplay.textContent = `₹${Math.round(currentFare)}`;
+
+      // Simulated speed
+      const speedDisplay = document.getElementById('live-ride-speed');
+      if (speedDisplay) {
+        const speed = Math.floor(18 + Math.sin(rideSecondsElapsed) * 4);
+        speedDisplay.textContent = `${speed} km/h`;
+      }
+    }, 1000);
+
+    if (unlockBtn) {
+      unlockBtn.innerHTML = `⚡ Pay ₹10 & Unlock Bike`;
+      unlockBtn.disabled = false;
+    }
+  }, 1200);
+}
+
+function endRideSimulation() {
+  if (rideTimerInterval) {
+    clearInterval(rideTimerInterval);
+    rideTimerInterval = null;
+  }
+
+  playLockSound();
+  const activeState = document.getElementById('booking-active-ride-state');
+  const completedState = document.getElementById('booking-completed-state');
+
+  if (activeState) activeState.classList.add('hidden');
+  if (completedState) completedState.classList.remove('hidden');
+
+  // Set final trip receipt
+  const mins = Math.max(1, Math.floor(rideSecondsElapsed / 60));
+  const finalFare = 10 + (mins > 15 ? (mins - 15) * 1.5 : 0);
+  
+  const tripDurationLabel = document.getElementById('receipt-trip-duration');
+  const tripFareLabel = document.getElementById('receipt-trip-fare');
+  if (tripDurationLabel) tripDurationLabel.textContent = `${mins} mins`;
+  if (tripFareLabel) tripFareLabel.textContent = `₹${Math.round(finalFare)}`;
+}
+
+// -------------------------------------------------------------
