@@ -781,3 +781,61 @@ function endRideSimulation() {
 }
 
 // -------------------------------------------------------------
+// Student ID Verification Modal & Perk Simulator
+// -------------------------------------------------------------
+function initStudentVerification() {
+  const studentBtn = document.getElementById('open-student-verification-btn');
+  const modal = document.getElementById('student-verify-modal');
+  const closeBtn = document.getElementById('close-student-modal-btn');
+  const form = document.getElementById('student-verify-form');
+
+  if (studentBtn && modal) {
+    studentBtn.addEventListener('click', () => {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      playClickSound();
+    });
+  }
+
+  if (closeBtn && modal) {
+    closeBtn.addEventListener('click', () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+  }
+
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const collegeInput = document.getElementById('student-college-input').value;
+      const nameInput = document.getElementById('student-name-input').value;
+
+      const submitBtn = form.querySelector('button[type="submit"]');
+      submitBtn.innerHTML = `<span class="animate-spin inline-block mr-2">⚡</span> Verifying Edu ID...`;
+
+      setTimeout(() => {
+        submitBtn.innerHTML = `✅ Pass Issued! (20% OFF Active)`;
+        submitBtn.classList.remove('bg-emerald-600');
+        submitBtn.classList.add('bg-emerald-700');
+        playUnlockChime();
+
+        // Enable student toggle on calculator
+        const studentToggle = document.getElementById('student-discount-toggle');
+        if (studentToggle) {
+          studentToggle.checked = true;
+          studentToggle.dispatchEvent(new Event('change'));
+        }
+
+        setTimeout(() => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          submitBtn.innerHTML = `Verify & Claim Student Pass`;
+          submitBtn.classList.remove('bg-emerald-700');
+          submitBtn.classList.add('bg-emerald-600');
+        }, 1200);
+      }, 1000);
+    });
+  }
+}
+
+// -------------------------------------------------------------
