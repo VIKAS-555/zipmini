@@ -487,16 +487,20 @@ function buildHubPopupHtml(hub) {
 }
 
 function buildHubPinElement(hub) {
-  const wrapper = document.createElement('div');
-  wrapper.className = 'relative group cursor-pointer transition-transform hover:scale-110 select-none';
-  wrapper.innerHTML = `
-    <div class="bg-emerald-500 text-slate-950 font-black text-xs px-2.5 py-1 rounded-full border-2 border-slate-900 shadow-[3px_3px_0px_0px_#0f172a] flex items-center gap-1 whitespace-nowrap">
-      <span class="w-2 h-2 rounded-full bg-slate-950 animate-ping"></span>
-      <span>⚡ ${hub.availableBikes}</span>
+  // Keep outer MapLibre marker element free of `relative` and `transition-transform`
+  // so it never overrides MapLibre's `position: absolute` or `transform: translate(...)`.
+  const markerRoot = document.createElement('div');
+  markerRoot.className = 'zipmini-map-marker cursor-pointer select-none';
+  markerRoot.innerHTML = `
+    <div class="relative inline-flex flex-col items-center transition-transform duration-150 hover:scale-110">
+      <div class="bg-emerald-500 text-slate-950 font-black text-xs px-2.5 py-1 rounded-full border-2 border-slate-900 shadow-[3px_3px_0px_0px_#0f172a] inline-flex items-center gap-1 whitespace-nowrap">
+        <span class="w-2 h-2 rounded-full bg-slate-950 animate-ping"></span>
+        <span>⚡ ${hub.availableBikes}</span>
+      </div>
+      <div class="w-2.5 h-2.5 bg-slate-900 rotate-45 -mt-1"></div>
     </div>
-    <div class="w-2.5 h-2.5 bg-slate-900 rotate-45 mx-auto -mt-1"></div>
   `;
-  return wrapper;
+  return markerRoot;
 }
 
 function renderMapOfflineFallback(mapElement, reason) {
@@ -803,10 +807,12 @@ function locateNearestHub({ triggerBtn = null, onHubFound = null } = {}) {
       if (mapEngine === 'maplibre' && maplibreMap) {
         if (maplibreUserMarker) maplibreUserMarker.remove();
         const dotEl = document.createElement('div');
-        dotEl.className = 'relative flex items-center justify-center';
+        dotEl.className = 'zipmini-map-marker';
         dotEl.innerHTML = `
-          <span class="w-6 h-6 rounded-full bg-blue-500/30 animate-ping absolute"></span>
-          <span class="w-4 h-4 rounded-full bg-blue-600 border-2 border-white shadow-md relative"></span>
+          <div class="relative flex items-center justify-center w-6 h-6">
+            <span class="w-6 h-6 rounded-full bg-blue-500/30 animate-ping absolute"></span>
+            <span class="w-4 h-4 rounded-full bg-blue-600 border-2 border-white shadow-md relative"></span>
+          </div>
         `;
         maplibreUserMarker = new maplibregl.Marker({ element: dotEl, anchor: 'center' })
           .setLngLat([longitude, latitude])

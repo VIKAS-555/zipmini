@@ -129,6 +129,11 @@ h1, h2, h3, .font-display {
   border: none !important;
 }
 
+.zipmini-map-marker {
+  position: absolute !important;
+  width: max-content !important;
+}
+
 /* MapLibre GL Neobrutalist Overrides */
 .maplibregl-popup-content {
   background: #ffffff !important;
