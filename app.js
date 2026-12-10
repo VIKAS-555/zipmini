@@ -5,6 +5,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   initIcons();
+  initHeroBikePrototype();
   initMap();
   initSavingsCalculator();
   initInteractiveFlow();
@@ -19,6 +20,54 @@ document.addEventListener('DOMContentLoaded', () => {
 function initIcons() {
   if (window.lucide) {
     window.lucide.createIcons();
+  }
+}
+
+// Interactive Hero Bike Prototype (Smart Latch & Cruise Toggle)
+function initHeroBikePrototype() {
+  const stage = document.getElementById('hero-bike-stage');
+  const toggleBtn = document.getElementById('hero-latch-toggle');
+  const label = document.getElementById('hero-latch-label');
+  const dot = document.getElementById('hero-latch-dot');
+  const led = document.getElementById('hero-latch-led');
+
+  if (!stage) return;
+
+  let unlocked = false;
+
+  const toggleState = () => {
+    unlocked = !unlocked;
+    stage.classList.toggle('is-unlocked', unlocked);
+
+    if (label) {
+      label.textContent = unlocked
+        ? 'Helmet Released • Cruising 22 km/h'
+        : 'Smart Latch Armed • Tap to Test';
+    }
+    if (dot) {
+      dot.classList.toggle('bg-emerald-500', !unlocked);
+      dot.classList.toggle('bg-yellow-400', unlocked);
+    }
+    if (led) {
+      led.setAttribute('fill', unlocked ? '#FDE047' : '#10B981');
+    }
+
+    if (unlocked) {
+      playUnlockChime();
+    } else {
+      playLockSound();
+    }
+  };
+
+  stage.addEventListener('click', toggleState);
+  stage.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      toggleState();
+    }
+  });
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', toggleState);
   }
 }
 

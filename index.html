@@ -62,7 +62,7 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <link rel="stylesheet" href="styles.css?v=20261210d">
+  <link rel="stylesheet" href="styles.css?v=20261210e">
 </head>
 <body class="bg-[#F8FAFC] text-slate-900 antialiased selection:bg-emerald-300 selection:text-slate-950 font-sans">
 
@@ -211,8 +211,8 @@
               </span>
             </div>
 
-            <!-- Custom Vector Illustration of ZipMini Electric Bike with Integrated Helmet -->
-            <div class="relative bg-slate-50 border-2 border-slate-900 rounded-2xl p-6 flex flex-col items-center justify-center overflow-hidden">
+            <!-- Custom Interactive Vector Prototype of ZipMini Electric Mini-Bike -->
+            <div id="hero-bike-stage" role="button" tabindex="0" aria-label="Toggle ZipMini bike unlock animation" title="Click to test Smart Latch & Cruise mode" class="relative bg-slate-50 border-2 border-slate-900 rounded-2xl p-6 flex flex-col items-center justify-center overflow-hidden cursor-pointer select-none group">
               
               <!-- Background speed grid -->
               <div class="absolute inset-0 bg-grid-white opacity-40"></div>
@@ -227,106 +227,105 @@
                 <i data-lucide="navigation" class="w-3.5 h-3.5 fill-slate-950"></i> BLR Safe Geofence
               </div>
 
-              <!-- High-Fidelity Neobrutalist E-Mini-Bike SVG Vector Graphic -->
+              <!-- High-Fidelity Animated Neobrutalist E-Mini-Bike SVG Vector Graphic -->
               <svg viewBox="0 0 400 280" class="w-full max-w-sm h-auto my-2" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Drop Shadows on Ground -->
-                <ellipse cx="200" cy="255" rx="140" ry="12" fill="#0f172a" opacity="0.12" />
-                
-                <!-- Rear Wheel -->
-                <g class="wheel-rear">
-                  <circle cx="90" cy="195" r="46" fill="#0F172A" stroke="#0F172A" stroke-width="4"/>
-                  <circle cx="90" cy="195" r="32" fill="#F8FAFC" stroke="#0F172A" stroke-width="3"/>
-                  <circle cx="90" cy="195" r="14" fill="#059669" stroke="#0F172A" stroke-width="3"/>
-                  <!-- Rim spokes -->
-                  <line x1="90" y1="163" x2="90" y2="227" stroke="#0F172A" stroke-width="3"/>
-                  <line x1="58" y1="195" x2="122" y2="195" stroke="#0F172A" stroke-width="3"/>
-                  <line x1="67" y1="172" x2="113" y2="218" stroke="#0F172A" stroke-width="3"/>
-                  <line x1="67" y1="218" x2="113" y2="172" stroke="#0F172A" stroke-width="3"/>
+                <!-- Moving Road Track & Ground Shadow -->
+                <line x1="25" y1="246" x2="375" y2="246" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+                <line class="road-dash" x1="30" y1="246" x2="370" y2="246" stroke="#0F172A" stroke-width="3" stroke-dasharray="14 18" stroke-linecap="round" opacity="0.35"/>
+                <ellipse cx="200" cy="256" rx="140" ry="10" fill="#0f172a" opacity="0.1" />
+
+                <!-- Rear Fat EV Wheel (centered at 96, 198) -->
+                <g class="wheel-rear wheel-spin">
+                  <circle cx="96" cy="198" r="46" fill="#0F172A" stroke="#0F172A" stroke-width="4"/>
+                  <circle cx="96" cy="198" r="30" fill="#F8FAFC" stroke="#0F172A" stroke-width="3"/>
+                  <line x1="96" y1="168" x2="96" y2="228" stroke="#0F172A" stroke-width="3.5"/>
+                  <line x1="66" y1="198" x2="126" y2="198" stroke="#0F172A" stroke-width="3.5"/>
+                  <line x1="75" y1="177" x2="117" y2="219" stroke="#0F172A" stroke-width="3"/>
+                  <line x1="75" y1="219" x2="117" y2="177" stroke="#0F172A" stroke-width="3"/>
+                  <circle cx="96" cy="198" r="14" fill="#059669" stroke="#0F172A" stroke-width="3"/>
+                  <circle cx="96" cy="198" r="5" fill="#FDE047" stroke="#0F172A" stroke-width="2"/>
                 </g>
 
-                <!-- Front Wheel -->
-                <g class="wheel-front">
-                  <circle cx="310" cy="195" r="46" fill="#0F172A" stroke="#0F172A" stroke-width="4"/>
-                  <circle cx="310" cy="195" r="32" fill="#F8FAFC" stroke="#0F172A" stroke-width="3"/>
-                  <circle cx="310" cy="195" r="14" fill="#059669" stroke="#0F172A" stroke-width="3"/>
-                  <!-- Spokes -->
-                  <line x1="310" y1="163" x2="310" y2="227" stroke="#0F172A" stroke-width="3"/>
-                  <line x1="278" y1="195" x2="342" y2="195" stroke="#0F172A" stroke-width="3"/>
-                  <line x1="287" y1="172" x2="333" y2="218" stroke="#0F172A" stroke-width="3"/>
-                  <line x1="287" y1="218" x2="333" y2="172" stroke="#0F172A" stroke-width="3"/>
+                <!-- Front Fat EV Wheel (centered at 304, 198) -->
+                <g class="wheel-front wheel-spin">
+                  <circle cx="304" cy="198" r="46" fill="#0F172A" stroke="#0F172A" stroke-width="4"/>
+                  <circle cx="304" cy="198" r="30" fill="#F8FAFC" stroke="#0F172A" stroke-width="3"/>
+                  <line x1="304" y1="168" x2="304" y2="228" stroke="#0F172A" stroke-width="3.5"/>
+                  <line x1="274" y1="198" x2="334" y2="198" stroke="#0F172A" stroke-width="3.5"/>
+                  <line x1="283" y1="177" x2="325" y2="219" stroke="#0F172A" stroke-width="3"/>
+                  <line x1="283" y1="219" x2="325" y2="177" stroke="#0F172A" stroke-width="3"/>
+                  <circle cx="304" cy="198" r="14" fill="#059669" stroke="#0F172A" stroke-width="3"/>
+                  <circle cx="304" cy="198" r="5" fill="#FDE047" stroke="#0F172A" stroke-width="2"/>
                 </g>
 
-                <!-- Mudguards -->
-                <path d="M50 178 C60 150 110 150 128 178" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
-                <path d="M272 178 C290 150 338 150 348 178" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+                <!-- Floating Suspension Chassis Group -->
+                <g class="bike-chassis-bob">
+                  <!-- Mudguards -->
+                  <path d="M52 178 C64 146 116 146 134 176" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M268 176 C286 146 336 146 348 178" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
 
-                <!-- Heavy Neobrutalist Frame -->
-                <!-- Swingarm -->
-                <line x1="90" y1="195" x2="190" y2="195" stroke="#0F172A" stroke-width="8" stroke-linecap="round"/>
-                
-                <!-- Main Down-Tube Battery Pod -->
-                <rect x="150" y="145" width="80" height="48" rx="8" fill="#059669" stroke="#0F172A" stroke-width="4"/>
-                <rect x="158" y="153" width="64" height="14" rx="4" fill="#10B981" stroke="#0F172A" stroke-width="2"/>
-                <text x="163" y="164" font-family="'Space Grotesk', sans-serif" font-weight="900" font-size="10" fill="#0F172A">ZIP 65KM</text>
-                
-                <!-- Battery Level Indicator LED -->
-                <circle cx="218" cy="180" r="4" fill="#FDE047" stroke="#0F172A" stroke-width="1.5"/>
-                <circle cx="206" cy="180" r="4" fill="#FDE047" stroke="#0F172A" stroke-width="1.5"/>
-                <circle cx="194" cy="180" r="4" fill="#FDE047" stroke="#0F172A" stroke-width="1.5"/>
+                  <!-- Step-Through EV Frame & Swingarm -->
+                  <path d="M96 198 L168 198 L226 198 L272 104" stroke="#0F172A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M96 198 L156 122 L212 122 L254 156" stroke="#0F172A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
 
-                <!-- Diagonal Frame Tubes -->
-                <line x1="90" y1="195" x2="160" y2="105" stroke="#0F172A" stroke-width="8" stroke-linecap="round"/>
-                <line x1="160" y1="105" x2="275" y2="85" stroke="#0F172A" stroke-width="8" stroke-linecap="round"/>
-                <line x1="190" y1="195" x2="275" y2="85" stroke="#0F172A" stroke-width="8" stroke-linecap="round"/>
+                  <!-- Swappable Battery Pod -->
+                  <rect x="148" y="140" width="84" height="50" rx="10" fill="#059669" stroke="#0F172A" stroke-width="4"/>
+                  <rect x="156" y="148" width="68" height="15" rx="4" fill="#10B981" stroke="#0F172A" stroke-width="2"/>
+                  <text x="163" y="159" font-family="'Space Grotesk', sans-serif" font-weight="900" font-size="10" fill="#0F172A">ZIP 65KM</text>
 
-                <!-- Front Suspension Fork -->
-                <line x1="275" y1="85" x2="310" y2="195" stroke="#0F172A" stroke-width="7" stroke-linecap="round"/>
-                <!-- Front Shock Damping Springs -->
-                <rect x="286" y="125" width="8" height="24" rx="2" fill="#FDE047" stroke="#0F172A" stroke-width="2"/>
+                  <!-- Battery Level LEDs -->
+                  <circle cx="192" cy="177" r="4" fill="#FDE047" stroke="#0F172A" stroke-width="1.5"/>
+                  <circle cx="205" cy="177" r="4" fill="#FDE047" stroke="#0F172A" stroke-width="1.5"/>
+                  <circle cx="218" cy="177" r="4" fill="#FDE047" stroke="#0F172A" stroke-width="1.5"/>
 
-                <!-- Seat & Seat Post -->
-                <line x1="160" y1="105" x2="160" y2="80" stroke="#0F172A" stroke-width="6"/>
-                <path d="M125 78 C135 68 185 70 190 82 C185 90 145 88 125 78 Z" fill="#0F172A" stroke="#0F172A" stroke-width="3"/>
+                  <!-- Front Suspension Fork & Shock -->
+                  <line x1="272" y1="86" x2="304" y2="198" stroke="#0F172A" stroke-width="8" stroke-linecap="round"/>
+                  <rect x="282" y="126" width="10" height="26" rx="3" fill="#FDE047" stroke="#0F172A" stroke-width="2.5"/>
 
-                <!-- Integrated Helmet Dock & Helmet -->
-                <g class="helmet-dock">
-                  <!-- Dock Cradle behind seat -->
-                  <rect x="105" y="85" width="36" height="24" rx="6" fill="#CBD5E1" stroke="#0F172A" stroke-width="3"/>
-                  <!-- Smart Helmet itself -->
-                  <path d="M96 90 C96 68 134 68 134 90 C134 94 96 94 96 90 Z" fill="#FDE047" stroke="#0F172A" stroke-width="3.5"/>
-                  <path d="M110 82 L130 84" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
-                  <!-- Smart latch lock LED -->
-                  <circle cx="120" cy="98" r="3" fill="#10B981" stroke="#0F172A" stroke-width="1.5"/>
+                  <!-- Ergonomic Seat & Post -->
+                  <line x1="164" y1="122" x2="164" y2="96" stroke="#0F172A" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M134 92 C142 80 192 80 198 94 C194 103 148 102 134 92 Z" fill="#0F172A" stroke="#0F172A" stroke-width="3"/>
+
+                  <!-- Integrated Smart Helmet Dock -->
+                  <g class="helmet-dock">
+                    <rect x="104" y="100" width="38" height="22" rx="6" fill="#CBD5E1" stroke="#0F172A" stroke-width="3"/>
+                    <circle id="hero-latch-led" cx="123" cy="111" r="3.5" fill="#10B981" stroke="#0F172A" stroke-width="1.5"/>
+                    <!-- Smart Helmet (unlatches & lifts when clicked) -->
+                    <g class="helmet-shell">
+                      <path d="M98 103 C98 78 138 78 138 103 C138 108 98 108 98 103 Z" fill="#FDE047" stroke="#0F172A" stroke-width="3.5"/>
+                      <path d="M113 95 L133 97" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+                      <circle cx="107" cy="96" r="2.5" fill="#059669"/>
+                    </g>
+                  </g>
+
+                  <!-- Handlebars & QR/NFC Cockpit -->
+                  <line x1="272" y1="86" x2="272" y2="54" stroke="#0F172A" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M250 52 L282 52 L294 62" stroke="#0F172A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="264" y="39" width="18" height="14" rx="3" fill="#059669" stroke="#0F172A" stroke-width="2"/>
+                  <circle cx="273" cy="46" r="2.5" fill="#FFFFFF"/>
+
+                  <!-- Front LED Headlamp & Animated Beam -->
+                  <path d="M292 80 L314 75 L314 93 L292 88 Z" fill="#FDE047" stroke="#0F172A" stroke-width="3"/>
+                  <g class="headlamp-beam">
+                    <line x1="320" y1="80" x2="352" y2="71" stroke="#EAB308" stroke-width="2.5" stroke-dasharray="4 3" stroke-linecap="round"/>
+                    <line x1="322" y1="84" x2="362" y2="84" stroke="#EAB308" stroke-width="2.5" stroke-dasharray="4 3" stroke-linecap="round"/>
+                    <line x1="320" y1="88" x2="352" y2="97" stroke="#EAB308" stroke-width="2.5" stroke-dasharray="4 3" stroke-linecap="round"/>
+                  </g>
+
+                  <!-- Foot Rest Deck -->
+                  <rect x="172" y="194" width="38" height="9" rx="3" fill="#0F172A"/>
                 </g>
-
-                <!-- Handlebars & Smart Cockpit -->
-                <line x1="275" y1="85" x2="275" y2="55" stroke="#0F172A" stroke-width="7" stroke-linecap="round"/>
-                <path d="M255 52 L285 52 L295 62" stroke="#0F172A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-                
-                <!-- Smart Phone / QR Mount -->
-                <rect x="268" y="40" width="16" height="14" rx="3" fill="#059669" stroke="#0F172A" stroke-width="2"/>
-                <circle cx="276" cy="47" r="2.5" fill="#FFFFFF"/>
-
-                <!-- Front LED Headlamp -->
-                <path d="M295 80 L315 76 L315 92 L295 88 Z" fill="#FDE047" stroke="#0F172A" stroke-width="3"/>
-                <!-- Beam lines -->
-                <line x1="320" y1="80" x2="350" y2="72" stroke="#FDE047" stroke-width="2" stroke-dasharray="3 3"/>
-                <line x1="322" y1="84" x2="360" y2="84" stroke="#FDE047" stroke-width="2" stroke-dasharray="3 3"/>
-                <line x1="320" y1="88" x2="350" y2="96" stroke="#FDE047" stroke-width="2" stroke-dasharray="3 3"/>
-
-                <!-- Foot Pegs -->
-                <rect x="180" y="190" width="20" height="8" rx="2" fill="#0F172A"/>
               </svg>
 
             </div>
 
             <!-- Bike Live Metrics Bar -->
-            <div class="mt-4 pt-3 border-t-2 border-slate-900 flex items-center justify-between text-xs">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                <span class="font-bold text-slate-800">Smart Latch Armed</span>
-              </div>
-              <div class="font-mono font-black text-slate-900 bg-emerald-100 px-2 py-0.5 rounded border border-slate-900">
+            <div class="mt-4 pt-3 border-t-2 border-slate-900 flex items-center justify-between gap-2 text-xs">
+              <button type="button" id="hero-latch-toggle" class="flex items-center gap-2 cursor-pointer hover:text-emerald-700 transition-colors">
+                <span id="hero-latch-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span id="hero-latch-label" class="font-bold text-slate-800">Smart Latch Armed • Tap to Test</span>
+              </button>
+              <div class="font-mono font-black text-slate-900 bg-emerald-100 px-2 py-0.5 rounded border border-slate-900 whitespace-nowrap">
                 MAX 25 KM/H SPEED-GOVERNED
               </div>
             </div>
@@ -1446,6 +1445,6 @@
   </div>
 
   <!-- Main JavaScript App Engine -->
-  <script src="app.js?v=20261210d"></script>
+  <script src="app.js?v=20261210e"></script>
 </body>
 </html>
