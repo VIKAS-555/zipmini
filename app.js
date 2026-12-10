@@ -475,16 +475,42 @@ const BLR_HUBS = [
 ];
 
 let mapEngine = null; // 'maplibre' | 'leaflet'
+let mapStyleMode = 'street'; // 'street' | 'satellite'
 let maplibreMap = null;
 let maplibreMarkers = [];
 let maplibreUserMarker = null;
 let leafletMap = null;
+let leafletStreetLayer = null;
+let leafletSatelliteLayer = null;
 let mapMarkers = [];
 let markerByHubId = {};
 let userLocationMarker = null;
 let userCoords = null;
 let activeHubFilter = 'all';
 let selectedHub = BLR_HUBS[0];
+
+const OPENFREEMAP_STREET_STYLE = 'https://tiles.openfreemap.org/styles/liberty';
+const SATELLITE_RASTER_STYLE = {
+  version: 8,
+  sources: {
+    'esri-imagery': {
+      type: 'raster',
+      tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+      tileSize: 256,
+      maxzoom: 18
+    },
+    'esri-labels': {
+      type: 'raster',
+      tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'],
+      tileSize: 256,
+      maxzoom: 18
+    }
+  },
+  layers: [
+    { id: 'esri-imagery-layer', type: 'raster', source: 'esri-imagery' },
+    { id: 'esri-labels-layer', type: 'raster', source: 'esri-labels' }
+  ]
+};
 
 // Haversine distance in km
 function getDistanceKm(lat1, lng1, lat2, lng2) {
@@ -619,7 +645,7 @@ function initMapLibreEngine(mapElement) {
 
   maplibreMap = new maplibregl.Map({
     container: 'blr-live-map',
-    style: 'https://tiles.openfreemap.org/styles/liberty',
+    style: mapStyleMode === 'satellite' ? SATELLITE_RASTER_STYLE : OPENFREEMAP_STREET_STYLE,
     center: [77.615, 12.955],
     zoom: 11.4,
     attributionControl: false
@@ -631,7 +657,11 @@ function initMapLibreEngine(mapElement) {
     loaded = true;
     maplibreMap?.resize();
     const label = document.getElementById('map-telemetry-label');
-    if (label) label.textContent = 'Live OpenFreeMap Vector API • 18 Hubs Active';
+    if (label) {
+      label.textContent = mapStyleMode === 'satellite'
+        ? 'Live Satellite Imagery • 18 Hubs Active'
+        : 'Live OpenFreeMap Vector API • 18 Hubs Active';
+    }
     renderHubMarkers(activeHubFilter);
   });
 
@@ -676,21 +706,40 @@ function initLeafletFallbackMap(mapElement) {
       attributionControl: false
     });
 
-    // Esri World Street Map tiles (free, no API key required)
-    const primaryTiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+    // Esri World Street Map & Satellite Imagery layers (free, no API key required)
+    leafletStreetLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 18,
       maxNativeZoom: 18
     });
 
-    primaryTiles.on('tileerror', () => {
+    leafletSatelliteLayer = L.layerGroup([
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 18,
+        maxNativeZoom: 18
+      }),
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 18,
+        maxNativeZoom: 18
+      })
+    ]);
+
+    leafletStreetLayer.on('tileerror', () => {
       const label = document.getElementById('map-telemetry-label');
       if (label) label.textContent = 'Live Esri Map • Hub pins & list active';
     });
 
-    primaryTiles.addTo(leafletMap);
+    if (mapStyleMode === 'satellite') {
+      leafletSatelliteLayer.addTo(leafletMap);
+    } else {
+      leafletStreetLayer.addTo(leafletMap);
+    }
 
     const label = document.getElementById('map-telemetry-label');
-    if (label) label.textContent = 'Live Esri Street Map • 18 Hubs Active';
+    if (label) {
+      label.textContent = mapStyleMode === 'satellite'
+        ? 'Live Satellite Imagery • 18 Hubs Active'
+        : 'Live Esri Street Map • 18 Hubs Active';
+    }
 
     renderHubMarkers(activeHubFilter);
 
@@ -776,6 +825,63 @@ function bindMapControls() {
       playClickSound();
     });
   }
+
+  // Street / Satellite Layer Switcher
+  const streetBtn = document.getElementById('map-style-street');
+  const satBtn = document.getElementById('map-style-satellite');
+  if (streetBtn) {
+    streetBtn.addEventListener('click', () => setMapStyleMode('street'));
+  }
+  if (satBtn) {
+    satBtn.addEventListener('click', () => setMapStyleMode('satellite'));
+  }
+}
+
+function setMapStyleMode(mode) {
+  if (mapStyleMode === mode) return;
+  mapStyleMode = mode;
+
+  const streetBtn = document.getElementById('map-style-street');
+  const satBtn = document.getElementById('map-style-satellite');
+  const label = document.getElementById('map-telemetry-label');
+
+  if (streetBtn && satBtn) {
+    const isSat = mode === 'satellite';
+    streetBtn.classList.toggle('bg-slate-900', !isSat);
+    streetBtn.classList.toggle('text-white', !isSat);
+    streetBtn.classList.toggle('font-black', !isSat);
+    streetBtn.classList.toggle('bg-white', isSat);
+    streetBtn.classList.toggle('text-slate-800', isSat);
+    streetBtn.classList.toggle('font-bold', isSat);
+
+    satBtn.classList.toggle('bg-slate-900', isSat);
+    satBtn.classList.toggle('text-white', isSat);
+    satBtn.classList.toggle('font-black', isSat);
+    satBtn.classList.toggle('bg-white', !isSat);
+    satBtn.classList.toggle('text-slate-800', !isSat);
+    satBtn.classList.toggle('font-bold', !isSat);
+  }
+
+  if (mapEngine === 'maplibre' && maplibreMap) {
+    maplibreMap.setStyle(mode === 'satellite' ? SATELLITE_RASTER_STYLE : OPENFREEMAP_STREET_STYLE);
+    if (label) {
+      label.textContent = mode === 'satellite'
+        ? 'Live Satellite Imagery • 18 Hubs Active'
+        : 'Live OpenFreeMap Vector API • 18 Hubs Active';
+    }
+  } else if (mapEngine === 'leaflet' && leafletMap) {
+    if (mode === 'satellite') {
+      if (leafletStreetLayer && leafletMap.hasLayer(leafletStreetLayer)) leafletMap.removeLayer(leafletStreetLayer);
+      if (leafletSatelliteLayer) leafletSatelliteLayer.addTo(leafletMap);
+      if (label) label.textContent = 'Live Satellite Imagery • 18 Hubs Active';
+    } else {
+      if (leafletSatelliteLayer && leafletMap.hasLayer(leafletSatelliteLayer)) leafletMap.removeLayer(leafletSatelliteLayer);
+      if (leafletStreetLayer) leafletStreetLayer.addTo(leafletMap);
+      if (label) label.textContent = 'Live Esri Street Map • 18 Hubs Active';
+    }
+  }
+
+  playClickSound();
 }
 
 function closeAllMapPopups() {
