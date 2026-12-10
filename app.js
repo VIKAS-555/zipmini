@@ -425,6 +425,10 @@ const BLR_HUBS = [
   }
 ];
 
+let mapEngine = null; // 'maplibre' | 'leaflet'
+let maplibreMap = null;
+let maplibreMarkers = [];
+let maplibreUserMarker = null;
 let leafletMap = null;
 let mapMarkers = [];
 let markerByHubId = {};
@@ -457,6 +461,44 @@ function getFilteredAndSortedHubs(filter) {
   return list;
 }
 
+function buildHubPopupHtml(hub) {
+  const distanceLine = typeof hub.distanceKm === 'number'
+    ? `<div class="text-[11px] font-bold text-blue-700 mb-1">📍 ${hub.distanceKm.toFixed(1)} km from you</div>`
+    : '';
+
+  return `
+    <div class="p-0.5 font-sans min-w-[205px]">
+      <div class="flex items-center justify-between gap-2 border-b-2 border-slate-900 pb-1.5 mb-1.5 pr-4">
+        <span class="text-xs font-black uppercase text-emerald-700 tracking-wider">ZipMini Hub</span>
+        <span class="text-[10px] bg-yellow-300 font-bold px-1.5 py-0.5 rounded border border-slate-900">🟢 Active</span>
+      </div>
+      <h4 class="font-bold text-sm text-slate-900 leading-snug">${hub.name}</h4>
+      <p class="text-xs text-slate-600 mt-0.5">${hub.landmark}</p>
+      ${distanceLine}
+      <div class="grid grid-cols-2 gap-1.5 my-2 bg-slate-100 p-1.5 rounded border border-slate-900">
+        <div class="text-[11px] font-bold text-slate-700">⚡ ${hub.availableBikes} Bikes Ready</div>
+        <div class="text-[11px] font-bold text-emerald-800">🔋 ${hub.avgBattery}% Avg</div>
+      </div>
+      <button onclick="openBookingModalForHub('${hub.id}')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-1.5 px-2 rounded-lg border-2 border-slate-900 shadow-[2px_2px_0px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer">
+        Reserve Bike @ ₹10 →
+      </button>
+    </div>
+  `;
+}
+
+function buildHubPinElement(hub) {
+  const wrapper = document.createElement('div');
+  wrapper.className = 'relative group cursor-pointer transition-transform hover:scale-110 select-none';
+  wrapper.innerHTML = `
+    <div class="bg-emerald-500 text-slate-950 font-black text-xs px-2.5 py-1 rounded-full border-2 border-slate-900 shadow-[3px_3px_0px_0px_#0f172a] flex items-center gap-1 whitespace-nowrap">
+      <span class="w-2 h-2 rounded-full bg-slate-950 animate-ping"></span>
+      <span>⚡ ${hub.availableBikes}</span>
+    </div>
+    <div class="w-2.5 h-2.5 bg-slate-900 rotate-45 mx-auto -mt-1"></div>
+  `;
+  return wrapper;
+}
+
 function renderMapOfflineFallback(mapElement, reason) {
   mapElement.innerHTML = `
     <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-grid-pattern">
@@ -485,28 +527,95 @@ function renderMapOfflineFallback(mapElement, reason) {
 window.retryInitMap = function() {
   const mapElement = document.getElementById('blr-live-map');
   if (!mapElement) return;
+  if (maplibreMap) {
+    maplibreMap.remove();
+    maplibreMap = null;
+  }
   if (leafletMap) {
     leafletMap.remove();
     leafletMap = null;
   }
+  mapEngine = null;
   mapElement.innerHTML = '';
   initMap();
 };
 
-// Map Initialization
+// Primary Free Live Map API: OpenFreeMap Vector Tiles (MapLibre GL) with Esri/Leaflet fallback
 function initMap() {
   const mapElement = document.getElementById('blr-live-map');
   if (!mapElement) return;
 
   renderHubCards(activeHubFilter);
+  bindMapControls();
 
+  if (typeof maplibregl !== 'undefined') {
+    try {
+      initMapLibreEngine(mapElement);
+      return;
+    } catch (err) {
+      console.warn('MapLibre unavailable, falling back to Leaflet/Esri:', err);
+    }
+  }
+
+  initLeafletFallbackMap(mapElement);
+}
+
+function initMapLibreEngine(mapElement) {
+  mapEngine = 'maplibre';
+  let loaded = false;
+
+  maplibreMap = new maplibregl.Map({
+    container: 'blr-live-map',
+    style: 'https://tiles.openfreemap.org/styles/liberty',
+    center: [77.615, 12.955],
+    zoom: 11.4,
+    attributionControl: false
+  });
+
+  maplibreMap.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-left');
+
+  maplibreMap.on('load', () => {
+    loaded = true;
+    maplibreMap?.resize();
+    const label = document.getElementById('map-telemetry-label');
+    if (label) label.textContent = 'Live OpenFreeMap Vector API • 18 Hubs Active';
+    renderHubMarkers(activeHubFilter);
+  });
+
+  maplibreMap.on('error', (e) => {
+    if (!loaded) {
+      console.warn('OpenFreeMap failed to load, switching to Esri/Leaflet fallback:', e?.error || e);
+      try { maplibreMap?.remove(); } catch (_) {}
+      maplibreMap = null;
+      mapElement.innerHTML = '';
+      initLeafletFallbackMap(mapElement);
+    }
+  });
+
+  setTimeout(() => maplibreMap?.resize(), 250);
+  window.addEventListener('resize', () => maplibreMap?.resize());
+
+  if ('IntersectionObserver' in window) {
+    const mapSection = document.getElementById('hubs-map');
+    if (mapSection) {
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some(e => e.isIntersecting)) {
+          maplibreMap?.resize();
+        }
+      }, { threshold: 0.1 });
+      observer.observe(mapSection);
+    }
+  }
+}
+
+function initLeafletFallbackMap(mapElement) {
   if (typeof L === 'undefined') {
-    renderMapOfflineFallback(mapElement, 'Leaflet map library failed to load from CDN.');
-    bindMapControls();
+    renderMapOfflineFallback(mapElement, 'Map libraries failed to load from CDN.');
     return;
   }
 
   try {
+    mapEngine = 'leaflet';
     leafletMap = L.map('blr-live-map', {
       center: [12.955, 77.615],
       zoom: 12,
@@ -514,35 +623,24 @@ function initMap() {
       attributionControl: false
     });
 
-    // Esri World Street Map tiles (no API key required) with OSM fallback
+    // Esri World Street Map tiles (free, no API key required)
     const primaryTiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 18,
       maxNativeZoom: 18
     });
 
-    let tileErrors = 0;
-    let switchedToFallback = false;
     primaryTiles.on('tileerror', () => {
-      tileErrors++;
-      if (tileErrors >= 4 && !switchedToFallback && leafletMap) {
-        switchedToFallback = true;
-        leafletMap.removeLayer(primaryTiles);
-        const osmFallback = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          maxZoom: 19
-        });
-        osmFallback.on('tileerror', () => {
-          const label = document.getElementById('map-telemetry-label');
-          if (label) label.textContent = 'Map tiles slow/blocked • Hub pins & list still active';
-        });
-        osmFallback.addTo(leafletMap);
-      }
+      const label = document.getElementById('map-telemetry-label');
+      if (label) label.textContent = 'Live Esri Map • Hub pins & list active';
     });
 
     primaryTiles.addTo(leafletMap);
 
+    const label = document.getElementById('map-telemetry-label');
+    if (label) label.textContent = 'Live Esri Street Map • 18 Hubs Active';
+
     renderHubMarkers(activeHubFilter);
 
-    // Ensure Leaflet recalculates size after layout/fonts settle or on resize
     setTimeout(() => leafletMap?.invalidateSize(), 250);
     window.addEventListener('resize', () => leafletMap?.invalidateSize());
 
@@ -558,11 +656,9 @@ function initMap() {
       }
     }
   } catch (err) {
-    console.error('Map initialization failed:', err);
+    console.error('Fallback map initialization failed:', err);
     renderMapOfflineFallback(mapElement);
   }
-
-  bindMapControls();
 }
 
 let mapControlsBound = false;
@@ -603,12 +699,17 @@ function bindMapControls() {
     clearGpsBtn.addEventListener('click', () => {
       userCoords = null;
       BLR_HUBS.forEach(h => { delete h.distanceKm; });
+      if (maplibreUserMarker) {
+        maplibreUserMarker.remove();
+        maplibreUserMarker = null;
+      }
       if (userLocationMarker && leafletMap) {
         leafletMap.removeLayer(userLocationMarker);
         userLocationMarker = null;
       }
       document.getElementById('gps-status-banner')?.classList.add('hidden');
       renderHubCards(activeHubFilter);
+      renderHubMarkers(activeHubFilter);
       resetMapOverview();
       playClickSound();
     });
@@ -624,9 +725,18 @@ function bindMapControls() {
   }
 }
 
+function closeAllMapPopups() {
+  if (mapEngine === 'maplibre') {
+    Object.values(markerByHubId).forEach(entry => {
+      if (entry?.popup?.isOpen()) entry.popup.remove();
+    });
+  } else if (mapEngine === 'leaflet' && leafletMap) {
+    leafletMap.closePopup();
+  }
+}
+
 function resetMapOverview() {
-  if (!leafletMap) return;
-  leafletMap.closePopup();
+  closeAllMapPopups();
   fitMapToVisibleMarkers();
   const resetBtn = document.getElementById('reset-map-btn');
   if (resetBtn) {
@@ -636,9 +746,17 @@ function resetMapOverview() {
 }
 
 function fitMapToVisibleMarkers() {
-  if (!leafletMap || mapMarkers.length === 0) return;
-  const group = L.featureGroup(mapMarkers);
-  leafletMap.flyToBounds(group.getBounds().pad(0.12), { duration: 0.65, maxZoom: 13 });
+  const visible = getFilteredAndSortedHubs(activeHubFilter);
+  if (visible.length === 0) return;
+
+  if (mapEngine === 'maplibre' && maplibreMap) {
+    const bounds = new maplibregl.LngLatBounds();
+    visible.forEach(h => bounds.extend([h.lng, h.lat]));
+    maplibreMap.fitBounds(bounds, { padding: 55, maxZoom: 13, duration: 650 });
+  } else if (mapEngine === 'leaflet' && leafletMap && mapMarkers.length > 0) {
+    const group = L.featureGroup(mapMarkers);
+    leafletMap.flyToBounds(group.getBounds().pad(0.12), { duration: 0.65, maxZoom: 13 });
+  }
 }
 
 function locateNearestHub({ triggerBtn = null, onHubFound = null } = {}) {
@@ -682,7 +800,19 @@ function locateNearestHub({ triggerBtn = null, onHubFound = null } = {}) {
         b.classList.toggle('text-slate-800', !isAll);
       });
 
-      if (leafletMap) {
+      if (mapEngine === 'maplibre' && maplibreMap) {
+        if (maplibreUserMarker) maplibreUserMarker.remove();
+        const dotEl = document.createElement('div');
+        dotEl.className = 'relative flex items-center justify-center';
+        dotEl.innerHTML = `
+          <span class="w-6 h-6 rounded-full bg-blue-500/30 animate-ping absolute"></span>
+          <span class="w-4 h-4 rounded-full bg-blue-600 border-2 border-white shadow-md relative"></span>
+        `;
+        maplibreUserMarker = new maplibregl.Marker({ element: dotEl, anchor: 'center' })
+          .setLngLat([longitude, latitude])
+          .setPopup(new maplibregl.Popup({ offset: 12 }).setHTML('<div class="font-sans text-xs font-bold text-slate-900">📍 Your Current Location</div>'))
+          .addTo(maplibreMap);
+      } else if (mapEngine === 'leaflet' && leafletMap) {
         if (userLocationMarker) leafletMap.removeLayer(userLocationMarker);
         const userIcon = L.divIcon({
           className: 'user-gps-pin',
@@ -739,70 +869,67 @@ function locateNearestHub({ triggerBtn = null, onHubFound = null } = {}) {
 }
 
 function renderHubMarkers(filter) {
-  if (!leafletMap) return;
-
-  mapMarkers.forEach(m => leafletMap.removeLayer(m));
-  mapMarkers = [];
-  markerByHubId = {};
-
   const filtered = getFilteredAndSortedHubs(filter);
 
-  filtered.forEach(hub => {
-    const customIcon = L.divIcon({
-      className: 'custom-neo-pin',
-      html: `
-        <div class="relative group cursor-pointer transition-transform hover:scale-110">
-          <div class="bg-emerald-500 text-slate-950 font-black text-xs px-2.5 py-1 rounded-full border-2 border-slate-900 shadow-[3px_3px_0px_0px_#0f172a] flex items-center gap-1 whitespace-nowrap">
-            <span class="w-2 h-2 rounded-full bg-slate-950 animate-ping"></span>
-            <span>⚡ ${hub.availableBikes}</span>
-          </div>
-          <div class="w-2.5 h-2.5 bg-slate-900 rotate-45 mx-auto -mt-1"></div>
-        </div>
-      `,
-      iconSize: [64, 32],
-      iconAnchor: [32, 32]
+  if (mapEngine === 'maplibre' && maplibreMap) {
+    maplibreMarkers.forEach(m => m.remove());
+    maplibreMarkers = [];
+    markerByHubId = {};
+
+    filtered.forEach(hub => {
+      const pinEl = buildHubPinElement(hub);
+      const popup = new maplibregl.Popup({
+        offset: 28,
+        closeButton: true,
+        maxWidth: '250px'
+      }).setHTML(buildHubPopupHtml(hub));
+
+      pinEl.addEventListener('click', () => {
+        selectedHub = hub;
+        highlightHubCard(hub.id);
+      });
+
+      const marker = new maplibregl.Marker({ element: pinEl, anchor: 'bottom' })
+        .setLngLat([hub.lng, hub.lat])
+        .setPopup(popup)
+        .addTo(maplibreMap);
+
+      markerByHubId[hub.id] = { marker, popup, hub };
+      maplibreMarkers.push(marker);
     });
+    return;
+  }
 
-    const marker = L.marker([hub.lat, hub.lng], { icon: customIcon }).addTo(leafletMap);
+  if (mapEngine === 'leaflet' && leafletMap) {
+    mapMarkers.forEach(m => leafletMap.removeLayer(m));
+    mapMarkers = [];
+    markerByHubId = {};
 
-    const distanceLine = typeof hub.distanceKm === 'number'
-      ? `<div class="text-[11px] font-bold text-blue-700 mb-1">📍 ${hub.distanceKm.toFixed(1)} km from you</div>`
-      : '';
+    filtered.forEach(hub => {
+      const customIcon = L.divIcon({
+        className: 'custom-neo-pin',
+        html: buildHubPinElement(hub).outerHTML,
+        iconSize: [64, 32],
+        iconAnchor: [32, 32]
+      });
 
-    const popupContent = `
-      <div class="p-1 font-sans min-w-[200px]">
-        <div class="flex items-center justify-between gap-2 border-b-2 border-slate-900 pb-1.5 mb-1.5">
-          <span class="text-xs font-black uppercase text-emerald-700 tracking-wider">ZipMini Hub</span>
-          <span class="text-[10px] bg-yellow-300 font-bold px-1.5 py-0.5 rounded border border-slate-900">🟢 Active</span>
-        </div>
-        <h4 class="font-bold text-sm text-slate-900 leading-snug">${hub.name}</h4>
-        <p class="text-xs text-slate-600 mt-0.5">${hub.landmark}</p>
-        ${distanceLine}
-        <div class="grid grid-cols-2 gap-1.5 my-2 bg-slate-100 p-1.5 rounded border border-slate-900">
-          <div class="text-[11px] font-bold text-slate-700">⚡ ${hub.availableBikes} Bikes Ready</div>
-          <div class="text-[11px] font-bold text-emerald-800">🔋 ${hub.avgBattery}% Avg</div>
-        </div>
-        <button onclick="openBookingModalForHub('${hub.id}')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-1.5 px-2 rounded-lg border-2 border-slate-900 shadow-[2px_2px_0px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer">
-          Reserve Bike @ ₹10 →
-        </button>
-      </div>
-    `;
+      const marker = L.marker([hub.lat, hub.lng], { icon: customIcon }).addTo(leafletMap);
+      marker.bindPopup(buildHubPopupHtml(hub));
+      marker.on('add', () => {
+        const el = marker.getElement();
+        if (el) {
+          L.DomEvent.disableClickPropagation(el);
+        }
+      });
+      marker.on('click', () => {
+        selectedHub = hub;
+        highlightHubCard(hub.id);
+      });
 
-    marker.bindPopup(popupContent);
-    marker.on('add', () => {
-      const el = marker.getElement();
-      if (el) {
-        L.DomEvent.disableClickPropagation(el);
-      }
+      markerByHubId[hub.id] = marker;
+      mapMarkers.push(marker);
     });
-    marker.on('click', () => {
-      selectedHub = hub;
-      highlightHubCard(hub.id);
-    });
-
-    markerByHubId[hub.id] = marker;
-    mapMarkers.push(marker);
-  });
+  }
 }
 
 function renderHubCards(filter) {
@@ -865,7 +992,21 @@ window.selectHubAndFocus = function(hubId) {
   selectedHub = hub;
   highlightHubCard(hubId);
 
-  if (leafletMap) {
+  if (mapEngine === 'maplibre' && maplibreMap) {
+    closeAllMapPopups();
+    const entry = markerByHubId[hubId];
+    maplibreMap.flyTo({ center: [hub.lng, hub.lat], zoom: 14.5, duration: 750, essential: true });
+    if (entry && entry.popup && entry.marker) {
+      maplibreMap.once('moveend', () => {
+        if (!entry.popup.isOpen()) entry.marker.togglePopup();
+      });
+    }
+    const resetBtn = document.getElementById('reset-map-btn');
+    if (resetBtn) {
+      resetBtn.classList.remove('hidden');
+      resetBtn.classList.add('inline-flex');
+    }
+  } else if (mapEngine === 'leaflet' && leafletMap) {
     const marker = markerByHubId[hubId];
     leafletMap.flyTo([hub.lat, hub.lng], 15, { duration: 0.75 });
     if (marker) {
@@ -1247,7 +1388,7 @@ function initBookingModal() {
       const nextHub = BLR_HUBS.find(h => h.id === e.target.value);
       if (nextHub) {
         updateModalHeaderAndBikes(nextHub);
-        if (leafletMap) selectHubAndFocus(nextHub.id);
+        selectHubAndFocus(nextHub.id);
         playClickSound();
       }
     });
