@@ -2,7 +2,8 @@
 
 > Ultra-cheap, geofenced electric mini-bikes for students and daily commuters in Bengaluru. Starting at ₹10.
 
-Live Demo: [https://zipmini.vercel.app/](https://zipmini.vercel.app/)
+Live Demo (GitHub Pages): [https://vikas-555.github.io/zipmini/](https://vikas-555.github.io/zipmini/)  
+Vercel Mirror: [https://zipmini.vercel.app/](https://zipmini.vercel.app/)
 
 ---
 
