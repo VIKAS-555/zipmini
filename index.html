@@ -814,7 +814,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Section Header -->
-      <div class="flex flex-col md:flex-row items-start md:items-end justify-between gap-6 mb-10">
+      <div class="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-6 mb-10">
         <div>
           <span class="inline-block text-xs font-extrabold uppercase px-3 py-1 bg-emerald-400 text-slate-950 rounded-full border-2 border-slate-900 shadow-[2px_2px_0px_0px_#0f172a] mb-3 rotate-badge-neg">
             Live Bangalore Network
@@ -827,27 +827,20 @@
           </p>
         </div>
 
-        <!-- Filter Buttons & GPS Controls -->
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-          <button id="locate-me-btn" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-2xl font-bold text-xs bg-yellow-300 hover:bg-yellow-400 text-slate-950 border-2 border-slate-900 shadow-[3px_3px_0px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer">
-            <i data-lucide="locate-fixed" class="w-4 h-4"></i>
-            <span>Find Nearest Hub (GPS)</span>
+        <!-- Filter Buttons (Single Symmetrical Row) -->
+        <div class="flex flex-wrap lg:flex-nowrap items-center gap-1.5 bg-white p-1.5 rounded-2xl border-2 border-slate-900 shadow-[3px_3px_0px_0px_#0f172a] shrink-0">
+          <button data-filter="all" class="hub-filter-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl font-bold text-xs bg-emerald-600 text-white shadow-[2px_2px_0px_0px_#0f172a] transition-all cursor-pointer">
+            All 18 Hubs
           </button>
-
-          <div class="flex flex-wrap items-center gap-2 bg-white p-1.5 rounded-2xl border-2 border-slate-900 shadow-[3px_3px_0px_0px_#0f172a]">
-            <button data-filter="all" class="hub-filter-btn px-3.5 py-1.5 rounded-xl font-bold text-xs bg-emerald-600 text-white shadow-[2px_2px_0px_0px_#0f172a] transition-all cursor-pointer">
-              All 18 Hubs
-            </button>
-            <button data-filter="university" class="hub-filter-btn px-3.5 py-1.5 rounded-xl font-bold text-xs bg-white text-slate-800 hover:bg-slate-100 transition-all cursor-pointer">
-              🎓 Universities
-            </button>
-            <button data-filter="metro" class="hub-filter-btn px-3.5 py-1.5 rounded-xl font-bold text-xs bg-white text-slate-800 hover:bg-slate-100 transition-all cursor-pointer">
-              🚇 Metro Stations
-            </button>
-            <button data-filter="fast-charge" class="hub-filter-btn px-3.5 py-1.5 rounded-xl font-bold text-xs bg-white text-slate-800 hover:bg-slate-100 transition-all cursor-pointer">
-              ⚡ Fast Charge
-            </button>
-          </div>
+          <button data-filter="university" class="hub-filter-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl font-bold text-xs bg-white text-slate-800 hover:bg-slate-100 transition-all cursor-pointer">
+            🎓 Universities
+          </button>
+          <button data-filter="metro" class="hub-filter-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl font-bold text-xs bg-white text-slate-800 hover:bg-slate-100 transition-all cursor-pointer">
+            🚇 Metro Stations
+          </button>
+          <button data-filter="fast-charge" class="hub-filter-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl font-bold text-xs bg-white text-slate-800 hover:bg-slate-100 transition-all cursor-pointer">
+            ⚡ Fast Charge
+          </button>
         </div>
       </div>
 
@@ -869,10 +862,16 @@
         <div class="lg:col-span-7 bg-white border-3 border-slate-900 rounded-3xl p-3 shadow-[8px_8px_0px_0px_#0f172a] overflow-hidden">
           <div class="relative">
             <div id="blr-live-map" class="w-full h-[480px] rounded-2xl border-2 border-slate-900 z-10 bg-slate-100"></div>
-            <button id="reset-map-btn" title="Reset Bengaluru Overview" class="hidden absolute top-3 right-3 z-20 bg-white hover:bg-slate-100 text-slate-900 font-bold text-[11px] px-3 py-1.5 rounded-xl border-2 border-slate-900 shadow-[2px_2px_0px_0px_#0f172a] items-center gap-1 cursor-pointer">
-              <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-              <span>Overview</span>
-            </button>
+            <div class="absolute top-3 right-3 z-[450] flex items-center gap-2">
+              <button id="reset-map-btn" title="Reset Bengaluru Overview" class="hidden bg-white hover:bg-slate-100 text-slate-900 font-bold text-[11px] px-3 py-1.5 rounded-xl border-2 border-slate-900 shadow-[2px_2px_0px_0px_#0f172a] items-center gap-1 whitespace-nowrap cursor-pointer">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                <span>Overview</span>
+              </button>
+              <button id="locate-me-btn" title="Find Nearest Hub using GPS" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-black text-[11px] bg-yellow-300 hover:bg-yellow-400 text-slate-950 border-2 border-slate-900 shadow-[2px_2px_0px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 transition-all whitespace-nowrap cursor-pointer">
+                <i data-lucide="locate-fixed" class="w-3.5 h-3.5"></i>
+                <span>Nearest Hub</span>
+              </button>
+            </div>
           </div>
           
           <div class="mt-3 px-3 py-2 bg-slate-50 border-2 border-slate-900 rounded-xl flex flex-wrap items-center justify-between gap-2 text-xs">

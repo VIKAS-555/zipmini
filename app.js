@@ -514,10 +514,10 @@ function initMap() {
       attributionControl: false
     });
 
-    // Primary CartoDB Voyager tiles with automatic OpenStreetMap fallback
-    const primaryTiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      maxZoom: 19,
-      subdomains: 'abcd'
+    // Esri World Street Map tiles (no API key required) with OSM fallback
+    const primaryTiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 18,
+      maxNativeZoom: 18
     });
 
     let tileErrors = 0;
