@@ -39,6 +39,9 @@
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
             display: ['"Space Grotesk"', 'sans-serif'],
+          },
+          borderWidth: {
+            3: '3px',
           }
         }
       }
@@ -117,7 +120,7 @@
           <span>Student ID 20% OFF</span>
         </button>
 
-        <button onclick="openBookingModalForHub('hub-koramangala')" class="neo-btn-emerald font-display font-extrabold text-sm px-5 py-2.5 rounded-full flex items-center gap-2">
+        <button onclick="openBookingModalForHub()" class="neo-btn-emerald font-display font-extrabold text-sm px-5 py-2.5 rounded-full flex items-center gap-2">
           <i data-lucide="map-pin" class="w-4 h-4"></i>
           <span>Find a Bike</span>
         </button>
@@ -158,7 +161,7 @@
 
           <!-- CTAs -->
           <div class="pt-2 flex flex-wrap items-center gap-4">
-            <button onclick="openBookingModalForHub('hub-koramangala')" class="neo-btn bg-emerald-600 hover:bg-emerald-700 text-white font-display font-extrabold text-base sm:text-lg px-8 py-4 rounded-full border-3 border-slate-900 shadow-[5px_5px_0px_0px_#0f172a] flex items-center gap-3">
+            <button onclick="openBookingModalForHub()" class="neo-btn bg-emerald-600 hover:bg-emerald-700 text-white font-display font-extrabold text-base sm:text-lg px-8 py-4 rounded-full border-3 border-slate-900 shadow-[5px_5px_0px_0px_#0f172a] flex items-center gap-3">
               <i data-lucide="zap" class="w-5 h-5 fill-yellow-300 text-yellow-300"></i>
               <span>Find a Bike Near You</span>
             </button>
@@ -512,7 +515,7 @@
               <button id="next-sim-btn" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-black text-sm px-6 py-3 rounded-xl border-2 border-white shadow-[4px_4px_0px_0px_#ffffff] transition-all">
                 Proceed to Unlock Step →
               </button>
-              <button onclick="openBookingModalForHub('hub-koramangala')" class="text-xs font-bold text-slate-400 hover:text-white underline underline-offset-4">
+              <button onclick="openBookingModalForHub()" class="text-xs font-bold text-slate-400 hover:text-white underline underline-offset-4">
                 Or launch live web app
               </button>
             </div>
@@ -661,7 +664,7 @@
                 </div>
               </div>
 
-              <button onclick="openBookingModalForHub('hub-koramangala')" class="w-full sm:w-auto neo-btn bg-slate-950 hover:bg-slate-800 text-white font-display font-bold text-xs sm:text-sm px-5 py-3 rounded-xl border-2 border-slate-950 shadow-[3px_3px_0px_0px_#059669] shrink-0">
+              <button onclick="openBookingModalForHub()" class="w-full sm:w-auto neo-btn bg-slate-950 hover:bg-slate-800 text-white font-display font-bold text-xs sm:text-sm px-5 py-3 rounded-xl border-2 border-slate-950 shadow-[3px_3px_0px_0px_#059669] shrink-0">
                 Claim ₹10 Ride Now →
               </button>
             </div>
@@ -824,21 +827,39 @@
           </p>
         </div>
 
-        <!-- Filter Buttons -->
-        <div class="flex flex-wrap items-center gap-2 bg-white p-1.5 rounded-2xl border-2 border-slate-900 shadow-[3px_3px_0px_0px_#0f172a]">
-          <button data-filter="all" class="hub-filter-btn px-3.5 py-1.5 rounded-xl font-bold text-xs bg-emerald-600 text-white shadow-[2px_2px_0px_0px_#0f172a] transition-all">
-            All 18 Hubs
+        <!-- Filter Buttons & GPS Controls -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <button id="locate-me-btn" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-2xl font-bold text-xs bg-yellow-300 hover:bg-yellow-400 text-slate-950 border-2 border-slate-900 shadow-[3px_3px_0px_0px_#0f172a] active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer">
+            <i data-lucide="locate-fixed" class="w-4 h-4"></i>
+            <span>Find Nearest Hub (GPS)</span>
           </button>
-          <button data-filter="university" class="hub-filter-btn px-3.5 py-1.5 rounded-xl font-bold text-xs bg-white text-slate-800 hover:bg-slate-100 transition-all">
-            🎓 Universities
-          </button>
-          <button data-filter="metro" class="hub-filter-btn px-3.5 py-1.5 rounded-xl font-bold text-xs bg-white text-slate-800 hover:bg-slate-100 transition-all">
-            🚇 Metro Stations
-          </button>
-          <button data-filter="fast-charge" class="hub-filter-btn px-3.5 py-1.5 rounded-xl font-bold text-xs bg-white text-slate-800 hover:bg-slate-100 transition-all">
-            ⚡ Fast Charge
-          </button>
+
+          <div class="flex flex-wrap items-center gap-2 bg-white p-1.5 rounded-2xl border-2 border-slate-900 shadow-[3px_3px_0px_0px_#0f172a]">
+            <button data-filter="all" class="hub-filter-btn px-3.5 py-1.5 rounded-xl font-bold text-xs bg-emerald-600 text-white shadow-[2px_2px_0px_0px_#0f172a] transition-all cursor-pointer">
+              All 18 Hubs
+            </button>
+            <button data-filter="university" class="hub-filter-btn px-3.5 py-1.5 rounded-xl font-bold text-xs bg-white text-slate-800 hover:bg-slate-100 transition-all cursor-pointer">
+              🎓 Universities
+            </button>
+            <button data-filter="metro" class="hub-filter-btn px-3.5 py-1.5 rounded-xl font-bold text-xs bg-white text-slate-800 hover:bg-slate-100 transition-all cursor-pointer">
+              🚇 Metro Stations
+            </button>
+            <button data-filter="fast-charge" class="hub-filter-btn px-3.5 py-1.5 rounded-xl font-bold text-xs bg-white text-slate-800 hover:bg-slate-100 transition-all cursor-pointer">
+              ⚡ Fast Charge
+            </button>
+          </div>
         </div>
+      </div>
+
+      <!-- GPS Status Banner (shown when locating / sorted by distance) -->
+      <div id="gps-status-banner" class="hidden mb-6 bg-emerald-100 border-2 border-slate-900 rounded-2xl px-4 py-2.5 shadow-[3px_3px_0px_0px_#0f172a] flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-900">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-ping"></span>
+          <span id="gps-status-text">Location locked! Hubs sorted by distance from you.</span>
+        </div>
+        <button id="clear-gps-btn" class="underline underline-offset-2 text-slate-700 hover:text-slate-950 cursor-pointer">
+          Reset Sort
+        </button>
       </div>
 
       <!-- Map & Hub Card Split Grid -->
@@ -846,15 +867,21 @@
         
         <!-- Left: Interactive Leaflet Map (7 cols) -->
         <div class="lg:col-span-7 bg-white border-3 border-slate-900 rounded-3xl p-3 shadow-[8px_8px_0px_0px_#0f172a] overflow-hidden">
-          <div id="blr-live-map" class="w-full h-[480px] rounded-2xl border-2 border-slate-900 z-10"></div>
+          <div class="relative">
+            <div id="blr-live-map" class="w-full h-[480px] rounded-2xl border-2 border-slate-900 z-10 bg-slate-100"></div>
+            <button id="reset-map-btn" title="Reset Bengaluru Overview" class="hidden absolute top-3 right-3 z-20 bg-white hover:bg-slate-100 text-slate-900 font-bold text-[11px] px-3 py-1.5 rounded-xl border-2 border-slate-900 shadow-[2px_2px_0px_0px_#0f172a] items-center gap-1 cursor-pointer">
+              <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+              <span>Overview</span>
+            </button>
+          </div>
           
-          <div class="mt-3 px-3 py-2 bg-slate-50 border-2 border-slate-900 rounded-xl flex items-center justify-between text-xs">
+          <div class="mt-3 px-3 py-2 bg-slate-50 border-2 border-slate-900 rounded-xl flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2 font-bold text-slate-700">
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              Live GPS Telemetry Sync
+              <span id="map-telemetry-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span id="map-telemetry-label">Live GPS Telemetry Sync • 18 Hubs Active</span>
             </div>
             <div class="text-[11px] font-mono font-bold text-slate-500">
-              Koramangala • IISc • Indiranagar • HSR
+              Koramangala • IISc • Indiranagar • HSR • Whitefield
             </div>
           </div>
         </div>
@@ -1083,7 +1110,7 @@
       </p>
       
       <div class="pt-4 flex flex-wrap items-center justify-center gap-4">
-        <button onclick="openBookingModalForHub('hub-koramangala')" class="neo-btn bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-black text-base sm:text-lg px-8 py-4 rounded-full border-3 border-white shadow-[5px_5px_0px_0px_#ffffff] flex items-center gap-2">
+        <button onclick="openBookingModalForHub()" class="neo-btn bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-black text-base sm:text-lg px-8 py-4 rounded-full border-3 border-white shadow-[5px_5px_0px_0px_#ffffff] flex items-center gap-2">
           <i data-lucide="zap" class="w-5 h-5 fill-slate-950"></i>
           <span>Launch Web App & Unlock</span>
         </button>
@@ -1148,7 +1175,7 @@
         <div class="md:col-span-3 space-y-3">
           <h4 class="font-display font-black text-sm uppercase tracking-wider text-slate-950">Get ZipMini App</h4>
           <div class="space-y-2">
-            <button onclick="openBookingModalForHub('hub-koramangala')" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs py-2.5 px-4 rounded-xl border-2 border-slate-900 shadow-[2px_2px_0px_0px_#0f172a] flex items-center justify-center gap-2">
+            <button onclick="openBookingModalForHub()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs py-2.5 px-4 rounded-xl border-2 border-slate-900 shadow-[2px_2px_0px_0px_#0f172a] flex items-center justify-center gap-2">
               <i data-lucide="smartphone" class="w-4 h-4 text-emerald-400"></i>
               <span>Launch Instant Web App</span>
             </button>
@@ -1182,28 +1209,44 @@
   <!-- ============================================================ -->
   <!-- INTERACTIVE WEB APP RENTAL / UNLOCK MODAL SIMULATION -->
   <!-- ============================================================ -->
-  <div id="booking-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-white border-3 border-slate-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-[8px_8px_0px_0px_#059669] relative animate-in fade-in zoom-in-95 duration-200">
+  <div id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="modal-hub-title" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+    <div id="booking-modal-card" class="bg-white border-3 border-slate-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-[8px_8px_0px_0px_#059669] relative neo-modal-enter my-auto">
       
       <!-- Close button -->
-      <button id="close-booking-modal-btn" class="absolute top-5 right-5 w-9 h-9 bg-slate-100 hover:bg-slate-200 rounded-full border-2 border-slate-900 flex items-center justify-center shadow-[1.5px_1.5px_0px_0px_#0f172a] cursor-pointer">
+      <button id="close-booking-modal-btn" aria-label="Close booking modal" class="absolute top-5 right-5 w-9 h-9 bg-slate-100 hover:bg-slate-200 rounded-full border-2 border-slate-900 flex items-center justify-center shadow-[1.5px_1.5px_0px_0px_#0f172a] cursor-pointer">
         <i data-lucide="x" class="w-5 h-5 text-slate-900"></i>
       </button>
 
-      <!-- Pre-Ride State (Select Bike & Plan) -->
-      <div id="booking-pre-ride-state" class="space-y-6">
+      <!-- Pre-Ride State (Select Hub, Bike & Plan) -->
+      <div id="booking-pre-ride-state" class="space-y-5">
         
-        <!-- Header -->
-        <div>
-          <div class="inline-flex items-center gap-1 bg-yellow-300 border border-slate-900 px-2.5 py-0.5 rounded text-[11px] font-black uppercase text-slate-950 mb-2">
-            ⚡ ZipMini Web App
+        <!-- Header + Hub Switcher -->
+        <div class="pr-10">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="inline-flex items-center gap-1 bg-yellow-300 border border-slate-900 px-2.5 py-0.5 rounded text-[11px] font-black uppercase text-slate-950">
+              ⚡ ZipMini Web App
+            </span>
+            <span id="modal-student-badge" class="hidden inline-flex items-center gap-1 bg-emerald-100 border border-slate-900 px-2 py-0.5 rounded text-[10px] font-black text-emerald-900">
+              🎓 20% Student Pass Active
+            </span>
           </div>
-          <h3 id="modal-hub-title" class="font-display font-black text-2xl text-slate-950">
+          <h3 id="modal-hub-title" class="font-display font-black text-2xl text-slate-950 leading-tight">
             Koramangala 5th Block Hub
           </h3>
-          <p id="modal-hub-address" class="text-xs text-slate-600 font-medium">
+          <p id="modal-hub-address" class="text-xs text-slate-600 font-medium mt-0.5">
             Opposite Empire / 200m from JNC Gate
           </p>
+        </div>
+
+        <!-- Quick Hub Switcher -->
+        <div class="bg-slate-50 border-2 border-slate-900 rounded-xl p-2.5 flex items-center gap-2">
+          <select id="modal-hub-select" aria-label="Switch pickup hub" class="flex-1 bg-transparent font-bold text-xs text-slate-900 focus:outline-none cursor-pointer truncate">
+            <!-- Populated by JS -->
+          </select>
+          <button type="button" id="modal-nearest-hub-btn" class="shrink-0 inline-flex items-center gap-1 bg-yellow-300 hover:bg-yellow-400 text-slate-950 font-black text-[11px] px-2.5 py-1 rounded-lg border border-slate-900 cursor-pointer">
+            <i data-lucide="locate-fixed" class="w-3.5 h-3.5"></i>
+            <span>Nearest</span>
+          </button>
         </div>
 
         <!-- Bike Selector -->
@@ -1223,23 +1266,23 @@
           </label>
           <div class="grid grid-cols-3 gap-2.5">
             
-            <div class="pricing-plan-option cursor-pointer bg-emerald-50 border-2 border-emerald-600 ring-2 ring-emerald-500 rounded-xl p-3 shadow-[2px_2px_0px_0px_#0f172a] text-center transition-all">
-              <div class="font-display font-black text-lg text-emerald-950">₹10</div>
+            <button type="button" data-plan="quick" class="pricing-plan-option cursor-pointer bg-emerald-50 border-2 border-emerald-600 ring-2 ring-emerald-500 rounded-xl p-3 shadow-[2px_2px_0px_0px_#0f172a] text-center transition-all">
+              <div class="plan-price font-display font-black text-lg text-emerald-950">₹10</div>
               <div class="text-[11px] font-bold text-slate-800">Quick Zip</div>
               <div class="text-[10px] text-slate-500">15 Mins</div>
-            </div>
+            </button>
 
-            <div class="pricing-plan-option cursor-pointer bg-white border-2 border-slate-900 rounded-xl p-3 shadow-[2px_2px_0px_0px_#0f172a] text-center transition-all">
-              <div class="font-display font-black text-lg text-slate-950">₹49</div>
+            <button type="button" data-plan="day" class="pricing-plan-option cursor-pointer bg-white border-2 border-slate-900 rounded-xl p-3 shadow-[2px_2px_0px_0px_#0f172a] text-center transition-all">
+              <div class="plan-price font-display font-black text-lg text-slate-950">₹49</div>
               <div class="text-[11px] font-bold text-slate-800">Day Pass</div>
               <div class="text-[10px] text-slate-500">Unlimited 4h</div>
-            </div>
+            </button>
 
-            <div class="pricing-plan-option cursor-pointer bg-white border-2 border-slate-900 rounded-xl p-3 shadow-[2px_2px_0px_0px_#0f172a] text-center transition-all">
-              <div class="font-display font-black text-lg text-slate-950">₹499</div>
+            <button type="button" data-plan="monthly" class="pricing-plan-option cursor-pointer bg-white border-2 border-slate-900 rounded-xl p-3 shadow-[2px_2px_0px_0px_#0f172a] text-center transition-all">
+              <div class="plan-price font-display font-black text-lg text-slate-950">₹499</div>
               <div class="text-[11px] font-bold text-slate-800">Monthly Pass</div>
               <div class="text-[10px] text-slate-500">30 Days</div>
-            </div>
+            </button>
 
           </div>
         </div>
@@ -1247,13 +1290,13 @@
         <!-- Payment & Unlock Action -->
         <div class="pt-2 border-t-2 border-slate-200">
           <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-3">
-            <span>Payment Method:</span>
+            <span>Selected: <span id="modal-summary-label" class="text-slate-950 font-black">Quick Zip • #ZM-⚡808</span></span>
             <span class="flex items-center gap-1 text-emerald-700">
-              <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> UPI One-Click Linked
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> UPI Linked
             </span>
           </div>
 
-          <button id="confirm-unlock-btn" class="w-full neo-btn bg-emerald-600 hover:bg-emerald-700 text-white font-display font-extrabold text-base py-3.5 px-6 rounded-2xl border-3 border-slate-900 shadow-[4px_4px_0px_0px_#0f172a] flex items-center justify-center gap-2">
+          <button id="confirm-unlock-btn" class="w-full neo-btn bg-emerald-600 hover:bg-emerald-700 text-white font-display font-extrabold text-base py-3.5 px-6 rounded-2xl border-3 border-slate-900 shadow-[4px_4px_0px_0px_#0f172a] flex items-center justify-center gap-2 cursor-pointer">
             <i data-lucide="zap" class="w-5 h-5 fill-yellow-300 text-yellow-300"></i>
             <span>Pay ₹10 & Unlock Bike</span>
           </button>
@@ -1266,7 +1309,7 @@
         
         <div class="inline-flex items-center gap-2 bg-emerald-100 text-emerald-950 border-2 border-slate-900 px-3 py-1 rounded-full text-xs font-black shadow-[2px_2px_0px_0px_#0f172a]">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
-          <span>RIDE IN PROGRESS • #ZM-⚡808</span>
+          <span id="active-ride-bike-badge">RIDE IN PROGRESS • #ZM-⚡808</span>
         </div>
 
         <!-- Digital Speedometer & Timer HUD -->
@@ -1278,7 +1321,7 @@
             </div>
             <div>
               <div class="text-[10px] font-bold text-slate-400 uppercase">Speed</div>
-              <div id="live-ride-speed" class="font-mono font-black text-2xl text-emerald-400 mt-1">19 km/h</div>
+              <div id="live-ride-speed" class="font-mono font-black text-2xl text-emerald-400 mt-1">18 km/h</div>
             </div>
             <div>
               <div class="text-[10px] font-bold text-slate-400 uppercase">Current Fare</div>
@@ -1286,13 +1329,13 @@
             </div>
           </div>
 
-          <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-300">
-            <span class="flex items-center gap-1"><i data-lucide="shield" class="w-3.5 h-3.5 text-emerald-400"></i> Helmet Locked to Ride</span>
-            <span class="text-yellow-300 font-bold">🟢 Inside Koramangala Zone</span>
+          <div class="pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+            <span id="active-ride-plan-badge" class="flex items-center gap-1"><i data-lucide="shield" class="w-3.5 h-3.5 text-emerald-400"></i> Quick Zip • 🔋 <span id="live-ride-battery">98%</span></span>
+            <span id="active-ride-zone-badge" class="text-yellow-300 font-bold">🟢 Inside Koramangala Zone</span>
           </div>
         </div>
 
-        <button id="end-trip-btn" class="w-full neo-btn bg-red-500 hover:bg-red-600 text-white font-display font-black text-base py-3.5 px-6 rounded-2xl border-3 border-slate-900 shadow-[4px_4px_0px_0px_#0f172a] flex items-center justify-center gap-2">
+        <button id="end-trip-btn" class="w-full neo-btn bg-red-500 hover:bg-red-600 text-white font-display font-black text-base py-3.5 px-6 rounded-2xl border-3 border-slate-900 shadow-[4px_4px_0px_0px_#0f172a] flex items-center justify-center gap-2 cursor-pointer">
           <i data-lucide="camera" class="w-5 h-5"></i>
           <span>Park at Booth & End Trip</span>
         </button>
@@ -1315,8 +1358,16 @@
 
         <div class="bg-slate-50 border-2 border-slate-900 rounded-2xl p-4 text-left space-y-2 text-xs font-bold">
           <div class="flex justify-between text-slate-600">
+            <span>Pickup Hub:</span>
+            <span id="receipt-hub-name" class="text-slate-900 text-right">Koramangala 5th Block Hub</span>
+          </div>
+          <div class="flex justify-between text-slate-600">
+            <span>Vehicle & Plan:</span>
+            <span id="receipt-bike-plan" class="text-slate-900 text-right">#ZM-⚡808 • Quick Zip</span>
+          </div>
+          <div class="flex justify-between text-slate-600">
             <span>Ride Duration:</span>
-            <span id="receipt-trip-duration" class="text-slate-900">4 mins</span>
+            <span id="receipt-trip-duration" class="text-slate-900">12 secs</span>
           </div>
           <div class="flex justify-between text-slate-600">
             <span>Damage & Helmet Verification:</span>
@@ -1328,7 +1379,7 @@
           </div>
         </div>
 
-        <button onclick="closeBookingModal()" class="w-full neo-btn bg-slate-900 text-white font-display font-bold text-sm py-3 rounded-xl border-2 border-slate-900 shadow-[3px_3px_0px_0px_#0f172a]">
+        <button onclick="closeBookingModal()" class="w-full neo-btn bg-slate-900 text-white font-display font-bold text-sm py-3 rounded-xl border-2 border-slate-900 shadow-[3px_3px_0px_0px_#0f172a] cursor-pointer">
           Done
         </button>
 
