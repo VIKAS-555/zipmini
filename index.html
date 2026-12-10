@@ -59,7 +59,7 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261210">
 </head>
 <body class="bg-[#F8FAFC] text-slate-900 antialiased selection:bg-emerald-300 selection:text-slate-950 font-sans">
 
@@ -856,11 +856,11 @@
       </div>
 
       <!-- Map & Hub Card Split Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:items-stretch">
         
         <!-- Left: Interactive Leaflet Map (7 cols) -->
-        <div class="lg:col-span-7 bg-white border-3 border-slate-900 rounded-3xl p-3 shadow-[8px_8px_0px_0px_#0f172a] overflow-hidden">
-          <div class="relative">
+        <div class="lg:col-span-7 bg-white border-3 border-slate-900 rounded-3xl p-3 shadow-[8px_8px_0px_0px_#0f172a] overflow-hidden flex flex-col">
+          <div class="relative flex-1">
             <div id="blr-live-map" class="w-full h-[480px] rounded-2xl border-2 border-slate-900 z-10 bg-slate-100"></div>
             <div class="absolute top-3 right-3 z-[450] flex items-center gap-2">
               <button id="reset-map-btn" title="Reset Bengaluru Overview" class="hidden bg-white hover:bg-slate-100 text-slate-900 font-bold text-[11px] px-3 py-1.5 rounded-xl border-2 border-slate-900 shadow-[2px_2px_0px_0px_#0f172a] items-center gap-1 whitespace-nowrap cursor-pointer">
@@ -885,9 +885,11 @@
           </div>
         </div>
 
-        <!-- Right: Hub Cards Scrollable Container (5 cols) -->
-        <div class="lg:col-span-5 space-y-4 max-h-[540px] overflow-y-auto pr-1" id="hub-cards-container">
-          <!-- Populated dynamically via app.js -->
+        <!-- Right: Hub Cards Scrollable Container (5 cols, matches map height exactly) -->
+        <div class="lg:col-span-5 lg:relative">
+          <div class="space-y-4 max-h-[540px] lg:max-h-none lg:absolute lg:inset-0 overflow-y-auto pl-1 pr-2 py-1" id="hub-cards-container">
+            <!-- Populated dynamically via app.js -->
+          </div>
         </div>
 
       </div>
@@ -1441,6 +1443,6 @@
   </div>
 
   <!-- Main JavaScript App Engine -->
-  <script src="app.js"></script>
+  <script src="app.js?v=20261210"></script>
 </body>
 </html>
